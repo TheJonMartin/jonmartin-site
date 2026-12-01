@@ -107,6 +107,8 @@ It won't replace judgment. You still decide what matters for your business. But 
 
 **[Run my free audit](https://audit.thejonmartin.com)**
 
+Comparing free options first? See [Is there a free HubSpot audit tool?](/writing/free-hubspot-audit-tool).
+
 ## FAQ
 
 ### What is a HubSpot audit?
