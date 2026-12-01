@@ -49,7 +49,7 @@ Free audits are real, but each one stops somewhere. Check for these before you p
 - **You want a person to review it:** pick one that includes a specialist review, and expect a follow-up.
 - **You don't want to connect an app yet:** use Evara's skill or a self-score checklist.
 
-For a side-by-side look aimed at small teams with no HubSpot admin, see [HubSpot audit tools for small teams](/writing/hubspot-audit-tools-small-teams). And before you fix anything the report finds, read Audit your HubSpot portal before you change anything.
+Before you fix anything the report finds, read [Audit your HubSpot portal before you change anything](/writing/audit-your-hubspot-portal-before-you-change-anything).
 
 ## FAQ
 
