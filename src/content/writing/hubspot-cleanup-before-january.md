@@ -91,7 +91,7 @@ Make a list and decide each one in HubSpot yourself. Turning a workflow back on 
 
 ## Fix in small batches you approve
 
-Once you have the list and the decisions, the work itself is mostly repetitive: filling missing owners, tidying stale deals, adding property descriptions, correcting lifecycle stages. This is where I built Fixer, the part of Portal Mend that applies fixes.
+Once you have the list and the decisions, much of the work is repetitive. That's why I built Fixer, the part of Portal Mend that applies fixes. It's in a limited beta, and I switch it on for each portal by hand. Today it can fill missing owners on deals, companies and tickets using a rule you set, move past-due close dates on open deals, and move contacts tied to a closed-won deal to Customer.
 
 It works the way I'd want a careful admin to work:
 
