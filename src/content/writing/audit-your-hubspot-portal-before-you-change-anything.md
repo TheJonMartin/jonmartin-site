@@ -1,7 +1,7 @@
 ---
 title: "Audit your HubSpot portal before you change anything"
 description: "Inherited a messy HubSpot portal? Check who has Super Admin, look before you touch anything, rank what to fix, then run a free audit."
-pubDate: 2026-12-02
+pubDate: 2026-12-01
 draft: false
 tags: ['HubSpot', 'RevOps', 'Audits']
 category: 'HubSpot'
