@@ -181,7 +181,7 @@ Yes, your first audit is free. Nothing changes in your portal unless you approve
    "name": "How do I find duplicate contacts in HubSpot?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Use HubSpot's duplicate management tool where your subscription includes it, and spot-check by email address and company domain. Review duplicates before merging: two records with similar names can be two different people."
+    "text": "Use HubSpot's Manage duplicates tool if you're on Professional or Enterprise, and spot-check by email address and company domain. Review duplicates before merging: two records with similar names can be two different people."
    }
   },
   {
