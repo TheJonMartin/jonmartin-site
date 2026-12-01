@@ -20,8 +20,9 @@
 	"offerStatement": "Nothing changes in your portal unless you approve it. Fixes are optional, and you see every change first.",
 	"whoHeading": "Who this is for",
 	"whoParagraphs": [
-		"HubSpot admins at smaller companies who inherited the portal, or run it next to another job, and want a straight answer on what needs attention.",
-		"Agencies and consultants who manage HubSpot for clients. The first audit for each portal is free, so run it on a client portal before you scope the work."
+		"You run HubSpot at a small B2B company, next to your real job. Maybe you're the founder. Maybe you're the one ops or marketing person. There's no admin and no RevOps team.",
+		"The portal grew faster than anyone could keep it clean. You want a straight answer on what needs attention first, without hiring someone to find out.",
+		"Portal Mend is an app. No plan includes services."
 	],
 	"specTable": [
 		{
