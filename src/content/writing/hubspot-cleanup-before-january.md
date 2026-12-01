@@ -2,7 +2,7 @@
 title: "Cleaning up HubSpot before January: what to check first, and what to leave alone"
 description: "Planning a January HubSpot cleanup? Check duplicates, stale deals and unexplained properties first, then fix in small batches you approve."
 pubDate: 2026-12-15
-draft: true
+draft: false
 tags: ['HubSpot', 'RevOps', 'Audits']
 category: 'HubSpot'
 ---
