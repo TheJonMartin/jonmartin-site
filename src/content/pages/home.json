@@ -1,6 +1,6 @@
 {
 	"title": "Portal Mend — Free HubSpot Health Audit | Jon Martin",
-	"description": "Portal Mend scores your HubSpot portal and gives you a 90-day fix plan. Your first audit is free. Nothing changes in your portal unless you approve it.",
+	"description": "Portal Mend scores your HubSpot portal and gives you a 30/60/90-day fix plan. One free audit per portal. Nothing changes in your portal unless you approve it.",
 	"heroTitle": "Inherited a HubSpot portal you don't trust? Get a straight answer. Then clean it up.",
 	"subhead": "Portal Mend scans your portal, scores it, and writes a prioritized fix plan. It's an app, not a service. No calls, no consulting. Nothing changes in your portal unless you approve it. When you want cleanup applied, Fixer shows you a dry-run preview of every change first.",
 	"heroFormerly": "Formerly Portal Audit.",
@@ -30,8 +30,8 @@
 			"value": "No changes to your portal"
 		},
 		{
-			"label": "First audit",
-			"value": "Free"
+			"label": "Audit",
+			"value": "Free, one per portal"
 		},
 		{
 			"label": "Report",
@@ -68,5 +68,5 @@
 	"fixerNote": "One HubSpot app: Portal Mend, with the audit and Fixer built in. Not made or endorsed by HubSpot.",
 	"writingHeading": "Writing",
 	"startHeading": "Run the audit first.",
-	"startBody": "It's free for your first portal and starts with one install. Want it to keep watching? Watch reruns the audit every month, or every week, and emails you the report. Fixer is on that same install when you want approved cleanup applied."
+	"startBody": "One free audit per portal. No payment details, one install. Want it to keep watching? Watch reruns the audit every month, or every week, and emails you the report. Fixer is on that same install when you want approved cleanup applied."
 }
