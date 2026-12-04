@@ -1,0 +1,103 @@
+---
+// TheJonMartin Tools section (/thejonmartin-tools). Jon, 4 Dec 2026: the public product
+// lives in its own section of this site, in the site's own layout. Page copy is taken
+// from the live app (audit.thejonmartin.com) and kept in src/content/thejonmartin-tools/.
+// Legal pages keep "Portal Mend" in their headings and bodies on purpose.
+// Install / sign-up and sign-in stay on the app: audit.thejonmartin.com.
+import Base from './Base.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	h1: string;
+	/** Section path of this page, e.g. '/thejonmartin-tools/pricing'. */
+	path: string;
+	schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+const { title, description, h1, path, schema } = Astro.props;
+
+const SECTION = '/thejonmartin-tools';
+const SIGNUP_URL = 'https://audit.thejonmartin.com/signup';
+
+const sectionLinks = [
+	{ href: SECTION, text: 'Overview' },
+	{ href: `${SECTION}/pricing`, text: 'Pricing' },
+	{ href: `${SECTION}/docs`, text: 'Setup guide' },
+	{ href: `${SECTION}/sample-report`, text: 'Sample report' },
+	{ href: `${SECTION}/support`, text: 'Support' },
+	{ href: `${SECTION}/terms`, text: 'Terms' },
+	{ href: `${SECTION}/privacy`, text: 'Privacy' },
+	{ href: `${SECTION}/refund`, text: 'Refund' },
+];
+---
+
+<Base title={title} description={description} schema={schema}>
+	<main id="main">
+		<div class="shell sectionbar">
+			<a class="label sectionname" href={SECTION}>TheJonMartin Tools</a>
+			<nav class="sectionnav" aria-label="TheJonMartin Tools">
+				{sectionLinks.map((l) => (
+					<a href={l.href} aria-current={l.href === path ? 'page' : undefined}>{l.text}</a>
+				))}
+				<a class="install" href={SIGNUP_URL}>Install &rarr;</a>
+			</nav>
+		</div>
+		<hr class="hairline" />
+		<div class="shell titleblock">
+			<h1>{h1}</h1>
+		</div>
+		<div class="shell">
+			<div class="prose tools-prose"><slot /></div>
+		</div>
+		<section class="band cta">
+			<div class="shell ctarow">
+				<p class="offer">Run the audit first. Your first audit for each portal is free.</p>
+				<a class="btn" href={SIGNUP_URL}>Run my free audit &rarr;</a>
+			</div>
+		</section>
+	</main>
+</Base>
+
+<style>
+	main { padding: 0 0 4rem; }
+	.shell { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+	.sectionbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 40px; }
+	.sectionname { font-size: 12px; color: var(--plum); text-decoration: none; letter-spacing: 0.16em; }
+	.sectionnav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: auto; }
+	.sectionnav a { font-family: 'Courier New', Cousine, monospace; font-size: 12px; color: var(--plum); text-decoration: none; border-bottom: 1px solid transparent; }
+	.sectionnav a:hover, .sectionnav a[aria-current='page'] { border-bottom-color: var(--mustard); }
+	.sectionnav a.install { color: var(--dark-mustard, var(--plum)); font-weight: 700; }
+	.titleblock { padding: 56px 0 32px; }
+	h1 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.08; letter-spacing: -0.02em; max-width: 28ch; margin: 0; }
+	.cta { background: var(--mustard); padding: 56px 0; margin-top: 4rem; }
+	.ctarow { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; align-items: center; }
+	.offer { font-family: Georgia, Gelasio, serif; font-size: clamp(24px, 3.2vw, 36px); max-width: 24ch; color: var(--charcoal); margin: 0; }
+	.btn { display: inline-block; font-family: 'Courier New', Cousine, monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.16em; padding: 16px 26px; text-decoration: none; justify-self: start; background: var(--plum); color: var(--cream); }
+	.btn:hover { background: var(--charcoal); }
+	@media (max-width: 720px) {
+		.shell, .sectionbar { padding-left: 20px; padding-right: 20px; }
+		.sectionnav { margin-left: 0; }
+	}
+</style>
+<style is:global>
+	/* Copy is HTML from the app, so these styles are global but scoped to .tools-prose. */
+	.tools-prose { max-width: 72ch; display: flex; flex-direction: column; gap: 22px; }
+	.tools-prose p, .tools-prose li { font-size: 18px; line-height: 1.65; margin: 0; }
+	.tools-prose h2 { font-family: Georgia, Gelasio, serif; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; color: var(--plum); margin: 18px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--hairline); }
+	.tools-prose h3 { font-family: Georgia, Gelasio, serif; font-size: 1.15rem; color: var(--plum); margin: 8px 0 0; }
+	.tools-prose ul, .tools-prose ol { margin: 0; padding-left: 1.4rem; }
+	.tools-prose li { margin-bottom: 0.4rem; }
+	.tools-prose blockquote { margin: 0; padding: 0.6rem 1rem; border-left: 2px solid var(--sage); background: rgba(124, 148, 115, 0.08); }
+	.tools-prose code { font-family: 'Courier New', Cousine, monospace; font-size: 0.9em; background: rgba(74, 51, 82, 0.06); padding: 0.1em 0.3em; word-break: break-word; }
+	.tools-prose .table { overflow-x: auto; }
+	.tools-prose table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+	.tools-prose th, .tools-prose td { border-bottom: 1px solid var(--hairline); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+	.tools-prose th { background: var(--sage); color: var(--cream); font-family: Georgia, Gelasio, serif; font-weight: 600; }
+	.tools-prose td, .tools-prose th { font-size: 0.92rem; line-height: 1.45; }
+	.tools-prose .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+	.tools-prose .shots figure { margin: 0; }
+	.tools-prose .shots img { width: 100%; height: auto; display: block; border: 1px solid var(--hairline); background: #fff; }
+	.tools-prose figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.35rem; line-height: 1.35; }
+	.tools-prose a.btn { display: inline-block; font-family: 'Courier New', Cousine, monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.16em; padding: 16px 26px; text-decoration: none; background: var(--plum); color: var(--cream); }
+	.tools-prose a.btn:hover { background: var(--charcoal); }
+</style>

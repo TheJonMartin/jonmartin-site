@@ -16,10 +16,10 @@ const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
 const fmt = (d: Date) =>
 	d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
-// Portal Mend (the audit + Fixer) is one product; both buttons go to the app.
-// One constant so the destination is a one-line change. The app's OAuth
-// callback stays on audit.thejonmartin.com; only the entry host changes.
-const APP_URL = 'https://portalmend.com';
+// TheJonMartin Tools (the audit + Fix) is one product with its own section on
+// this site; both buttons go there. Its Install button goes to the app's sign-up
+// (audit.thejonmartin.com/signup). One constant so the destination is a one-line change.
+const APP_URL = '/thejonmartin-tools';
 
 // '#jon' (Person) and '#org' (Organization) are emitted sitewide by SeoHead
 // from src/lib/schema.ts; pages point at them by @id rather than re-describing.
@@ -32,7 +32,7 @@ const schema = [{
 			url: 'https://thejonmartin.com/',
 			name: 'Jon Martin',
 			// Site identity uses the About description (consulting/diagnosis), not the
-			// homepage's Portal Mend pitch, which stays on the page and its Service node.
+			// homepage's TheJonMartin Tools pitch, which stays on the page and its Service node.
 			description: about.description,
 			publisher: { '@id': 'https://thejonmartin.com/#org' },
 			inLanguage: 'en-US',

@@ -1,0 +1,42 @@
+{
+  "index": {
+    "title": "TheJonMartin Tools — A free HubSpot health check with a scored report",
+    "h1": "Free HubSpot health check. Nothing changes in your portal unless you approve it. Scored report within 1 day, reviewed before we email it.",
+    "description": "TheJonMartin Tools is a free HubSpot health check with a scored report. It reads your portal's setup and data quality, flags unused seats and risky settings."
+  },
+  "pricing": {
+    "title": "Pricing — TheJonMartin Tools",
+    "h1": "Pricing",
+    "description": "TheJonMartin Tools is one HubSpot app with five tools: Audit, Fix, Span, Stripe Sync, and Pricebook. It audits your portal's data quality, setup and usage, scores it."
+  },
+  "docs": {
+    "title": "Setup guide — TheJonMartin Tools",
+    "h1": "Portal Mend setup guide",
+    "description": "This guide covers installing Portal Mend in your HubSpot account, running your first audit, reading the report, and disconnecting the app."
+  },
+  "sample-report": {
+    "title": "Sample report — TheJonMartin Tools",
+    "h1": "Sample report",
+    "description": "This sample report shows what Portal Mend produces for a HubSpot account: a score, the findings behind it, and a roadmap in three phases."
+  },
+  "terms": {
+    "title": "Terms of Service — TheJonMartin Tools",
+    "h1": "Portal Mend: Terms of Service",
+    "description": "These Terms of Service (\"Terms\") govern your use of Portal Mend by TJM (\"Portal Mend\"), including its free audit and its paid plans (together, the \"Service\")."
+  },
+  "privacy": {
+    "title": "Privacy Policy — TheJonMartin Tools",
+    "h1": "Portal Mend: Privacy Policy",
+    "description": "Portal Mend by TJM (\"Portal Mend\") and its paid plans (the \"Service\") are operated by Jon Martin, a sole proprietor trading as TheJonMartin (\"we\", \"us\", \"our\")."
+  },
+  "refund": {
+    "title": "Refund Policy — TheJonMartin Tools",
+    "h1": "Refund Policy",
+    "description": "This policy covers refunds for Portal Mend by TJM (\"Portal Mend\"). The seller is Jon Martin, a sole proprietor trading as TheJonMartin."
+  },
+  "support": {
+    "title": "Support — TheJonMartin Tools",
+    "h1": "Support",
+    "description": "Response time: we aim to reply within 2 business days (Monday to Friday, US Eastern time). Every plan gets the same email support. Support is by email only."
+  }
+}

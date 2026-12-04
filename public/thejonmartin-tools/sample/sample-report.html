@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4A3352">
+<meta name="generator" content="Portal Mend report renderer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:">
+<title>Portal Mend: Northwind Advisory (sample data) (portal 1000001), October 1, 2026</title>
+<style>
+:root {
+  --plum: #4a3352;
+  --sage: #7c9473;
+  --mustard: #e8a93b;
+  --cream: #faf6ef;
+  --charcoal: #2e2a26;
+  --white: #ffffff;
+  --dark-mustard: #a8791e;
+  --mustard-shade: #6b4e0f;
+  --hairline: rgba(74, 51, 82, 0.2);
+  --muted: #6b6560;
+  --hairline-on-plum: rgba(250, 246, 239, 0.16);
+  --body-on-plum: rgba(250, 246, 239, 0.9);
+  --label-on-plum: rgba(250, 246, 239, 0.72);
+  --font-body: Calibri, "Carlito", Lato, sans-serif;
+  --font-display: Georgia, Gelasio, serif;
+  --font-label: "Courier New", Cousine, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--plum);
+  line-height: 1.2;
+  margin: 0;
+}
+a { color: var(--plum); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; font-weight: 600; }
+.label {
+  font-family: var(--font-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+hr.hairline { border: none; border-top: 1px solid var(--hairline); margin: 0; }
+code {
+  overflow-wrap: normal;
+  font-family: var(--font-label);
+  font-size: 0.92em;
+  background: rgba(74, 51, 82, 0.06);
+  padding: 0.1em 0.3em;
+}
+/* One line until the name is wider than the cell. anywhere is the overflow fallback, not a break at each underscore. */
+code.ident {
+  display: inline-block;
+  width: max-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  vertical-align: baseline;
+}
+
+/* ---------- masthead (header nav: wordmark + mono links) ---------- */
+.sample-notice { margin: 0; padding: 6px 14px; background: #fff4d6; border-left: 5px solid #e8a93b; font-size: 10pt; }
+.masthead {
+  max-width: 1200px; margin: 0 auto; padding: 22px 40px;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px 24px; flex-wrap: wrap;
+}
+.wordmark { display: flex; align-items: center; gap: 14px; color: var(--plum); font-family: var(--font-display); font-size: 21px; text-decoration: none; }
+.mast-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.mast-links span { font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; color: var(--plum); padding-bottom: 3px; border-bottom: 1px solid transparent; }
+.mast-links span.current { border-bottom-color: var(--mustard); }
+
+/* ---------- bands / ledger grid / rail ---------- */
+.band { border-top: 1px solid var(--hairline); padding: 72px 0; }
+.inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+.ledger { display: grid; grid-template-columns: minmax(150px, 0.8fr) minmax(0, 3.2fr); gap: 40px; }
+.rail { align-self: start; }
+.section-label { display: block; color: var(--sage); font-size: 12px; margin-bottom: 0.75rem; }
+.rule { width: 40px; height: 2px; background: var(--mustard); }
+.rail-notes { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 6px; }
+.rail-notes .label { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+.rail-notes .label.warn { color: var(--dark-mustard); }
+.content > * { margin-top: 0; margin-bottom: 0; }
+.content > * + * { margin-top: 28px; }
+.content h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; }
+.content h3 { font-size: 21px; }
+.lede { font-size: 19px; line-height: 1.55; max-width: 62ch; }
+.content > h2 + .lede, .content > h2 + .score-hero { margin-top: 18px; }
+.section-head > * { margin-top: 0; margin-bottom: 0; }
+.section-head > * + * { margin-top: 28px; }
+.section-head > h2 + .lede { margin-top: 18px; }
+.keep > * + * { margin-top: 18px; }
+.keep > .subhead + table, .keep > .subhead + .dist-grid { margin-top: 12px; }
+.note { font-size: 15px; color: var(--muted); max-width: 70ch; }
+.empty-ledger .note, .finding .note { margin: 0; }
+.subhead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.subhead .label { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; }
+
+/* ---------- hero (cover) band ---------- */
+.hero { background: var(--plum); color: var(--cream); padding: 64px 0 72px; border-top: none; }
+.hero .edge { border-left: 1px solid var(--hairline-on-plum); padding-left: 18px; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-bottom: 1px solid var(--hairline-on-plum); margin-bottom: 40px; }
+.cell { font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.16em; font-size: 11px; color: var(--label-on-plum); padding: 14px 18px; border-right: 1px solid var(--hairline-on-plum); }
+.cell.accent { color: var(--mustard); }
+.hero h1 { color: var(--cream); font-size: clamp(38px, 6vw, 76px); letter-spacing: -0.02em; line-height: 1.02; max-width: 18ch; margin: 0 0 32px; text-wrap: pretty; }
+.hero h1 .range { color: var(--mustard); }
+.hero .dek { color: var(--body-on-plum); font-size: 19px; line-height: 1.6; max-width: 60ch; margin: 0; }
+
+/* ---------- title block metaledger (article rail) ---------- */
+.titleblock { padding: 56px 0 44px; }
+.metaledger { border-top: 2px solid var(--mustard); }
+.mrow { border-bottom: 1px solid rgba(74, 51, 82, 0.16); padding: 12px 0; }
+.mrow:last-child { border-bottom: none; }
+.mlabel { display: block; font-size: 10px; letter-spacing: 0.18em; color: var(--muted); margin-bottom: 0.3rem; }
+.mvalue { font-family: var(--font-label); font-size: 13px; color: var(--plum); }
+.mvalue.filed { color: var(--dark-mustard); }
+.toc-label { display: block; color: var(--sage); font-size: 11px; margin-bottom: 0.75rem; }
+.toc { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; }
+.toc li { break-inside: avoid; display: grid; grid-template-columns: 34px 1fr; gap: 8px; padding: 9px 0; border-top: 1px solid var(--hairline); }
+.toc .n { color: var(--sage); font-size: 12px; padding-top: 2px; }
+.toc a { color: var(--plum); text-decoration: none; font-size: 15px; }
+
+/* ---------- spectable ---------- */
+.spectable { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.spec { padding: 18px 16px 18px 0; }
+.spec-label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 0.4rem; }
+.spec-value { font-family: var(--font-display); font-size: 28px; color: var(--plum); line-height: 1.15; }
+.spec-value small { font-size: 15px; color: var(--muted); }
+.spec-sub { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* ---------- house table: sage header row, hairline rows ---------- */
+table.ledger-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+table.ledger-table th {
+  background: var(--sage); color: var(--cream); font-family: var(--font-display); font-weight: normal;
+  text-align: left; padding: 0.6rem 0.75rem; vertical-align: bottom;
+}
+table.ledger-table td { border-bottom: 1px solid var(--hairline); padding: 0.6rem 0.75rem; vertical-align: top; }
+table.ledger-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.ledger-table tr.outlier td { background: rgba(232, 169, 59, 0.12); }
+table.ledger-table tr.dim td { color: var(--muted); }
+.dist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; align-items: start; }
+.org-chart { display: flex; flex-direction: column; gap: 22px; margin: 0; max-width: 100%; }
+.org-dept { max-width: 100%; min-width: 0; border-top: 1px solid var(--hairline); padding-top: 8px; margin-bottom: 16px; }
+.org-dept-name { font-family: var(--font-label); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-bottom: 8px; }
+.org-reports { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 8px 10px; width: 100%; max-width: 100%; }
+.org-node { display: flex; flex-direction: column; align-items: center; min-width: 0; max-width: 100%; }
+.org-node:has(> .org-reports) { flex: 1 1 100%; width: 100%; }
+.org-node:not(:has(> .org-reports)) { flex: 0 1 36mm; }
+.org-box { border: 1px solid var(--plum); background: var(--white); padding: 6px 8px; text-align: center; width: 100%; max-width: 42mm; box-sizing: border-box; }
+.org-line { display: block; width: 1px; height: 12px; background: var(--plum); flex: 0 0 auto; }
+.org-node > .org-reports { border-top: 1px solid var(--plum); padding-top: 10px; }
+.org-person { display: block; }
+.org-person small { display: block; color: var(--muted); font-size: 13px; }
+.codes { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+table.ledger-table td.key { color: var(--plum); }
+table.ledger-table caption { caption-side: bottom; text-align: left; padding-top: 0.6rem; font-size: 13px; color: var(--muted); }
+table.kv td:first-child { width: 38%; color: var(--muted); }
+table.kv.wide-key td:first-child { width: 72%; }
+table.compact { font-size: 13.5px; }
+table.compact th, table.compact td { padding: 0.45rem 0.6rem; }
+.dash { color: var(--muted); }
+.muted { color: var(--muted); }
+/* Internal reference IDs (DQ-001, PLAN-05): kept for the fix plan, deliberately quiet. */
+.ref-id { font-family: var(--font-label); font-size: 10px; letter-spacing: 0.04em; color: var(--muted); opacity: 0.8; white-space: nowrap; font-weight: normal; text-transform: none; }
+.verdict-actions { margin: 0 0 1rem; padding-left: 1.3rem; }
+.verdict-actions li { margin: 0 0 .7rem; }
+.band.verdict { break-after: page; }
+.ref-line { display: inline; white-space: normal; overflow-wrap: anywhere; }
+/* Evidence with a header line and one field per line. */
+.ev-head { display: block; }
+.ev-line { display: block; padding-left: 0.6em; }
+.hero h1 .h1-sub { display: block; margin-top: 14px; font-family: var(--font-label); font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label-on-plum); line-height: 1.3; }
+
+/* ---------- chips / tags ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-block; font-family: var(--font-label); font-size: 11px; letter-spacing: 0.04em; color: var(--plum); border: 1px solid var(--hairline); padding: 3px 8px; line-height: 1.4; }
+.status { display: inline-block; font-family: var(--font-label); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.status.bad { color: var(--dark-mustard); }
+
+/* ---------- stage chain (pipelines) ---------- */
+.stages { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 14px; }
+.stages .arrow { color: var(--sage); font-family: var(--font-label); font-size: 12px; }
+.stages .closed { color: var(--muted); font-style: italic; }
+
+/* ---------- bars (range diagram: plum = measured, mustard = outlier) ---------- */
+.bar-track { position: relative; height: 8px; background: rgba(74, 51, 82, 0.08); min-width: 80px; }
+.bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--plum); }
+.bar-fill.outlier { background: var(--mustard); border: 1px solid var(--dark-mustard); }
+td.barcell { width: 32%; vertical-align: middle; }
+
+/* ---------- score ---------- */
+.score-hero { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: end; border-top: 1px solid var(--hairline); padding-top: 22px; }
+.score-number { font-family: var(--font-display); color: var(--plum); font-size: 88px; line-height: 0.9; letter-spacing: -0.02em; }
+.score-number small { font-size: 26px; color: var(--muted); letter-spacing: 0; }
+.score-grade { display: block; margin-top: 10px; font-size: 12px; color: var(--muted); letter-spacing: 0.16em; }
+
+/* ---------- findings ledger (fixrow motif + severity markers) ---------- */
+.findings { border-top: 1px solid var(--hairline); }
+.finding { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--hairline); break-inside: avoid; }
+.finding .fix-n { color: var(--sage); font-size: 13px; padding-top: 6px; }
+.finding h3 { font-size: 22px; line-height: 1.3; margin: 6px 0 14px; max-width: 48ch; }
+.finding-meta { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.finding-meta .label { font-size: 11px; letter-spacing: 0.12em; color: var(--muted); }
+.finding-cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; }
+.finding-cols .label { display: block; font-size: 10px; letter-spacing: 0.18em; color: var(--muted); margin-bottom: 6px; }
+.finding-cols ul { margin: 0; padding-left: 0.9rem; font-size: 15px; }
+.finding-cols li { margin-bottom: 0.25rem; }
+.finding-cols p { margin: 0; font-size: 15px; }
+.finding-context { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hairline); display: grid; gap: 10px; }
+.finding-context p { margin: 0; }
+.finding-context .label { display: block; font-size: 10px; letter-spacing: 0.18em; color: var(--muted); margin-bottom: 4px; }
+/* Issue cards are a single block. They do not use .finding: that grid's narrow first column wraps titles one word per line in print. Long cards may split across pages. */
+.issue-card { display: block; padding: 24px 0; border-bottom: 1px solid var(--hairline); }
+.issue-card h3 { font-size: 22px; line-height: 1.3; margin: 6px 0 14px; max-width: none; }
+.sev { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; color: var(--charcoal); }
+.sev::before { content: ""; display: inline-block; width: 9px; height: 9px; background: var(--hairline); }
+.sev-critical::before { background: var(--mustard); outline: 1px solid var(--dark-mustard); }
+.sev-high::before { background: var(--plum); }
+.sev-medium::before { background: var(--sage); }
+.sev-low::before { background: transparent; outline: 1px solid var(--plum); outline-offset: -1px; }
+.sev-info::before { background: var(--hairline); }
+.empty-ledger { border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 22px 0; }
+
+/* ---------- gaps / method ---------- */
+ul.gaps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
+ul.gaps li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--hairline); font-size: 15px; }
+ul.gaps .label { color: var(--sage); font-size: 12px; padding-top: 2px; }
+pre.raw { font-family: var(--font-label); font-size: 12px; background: rgba(74, 51, 82, 0.06); padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+pre.raw.paste { font-family: var(--font-body, inherit); font-size: 13px; line-height: 1.45; border-left: 3px solid var(--sage, #8a9a7b); }
+.ctx-field { margin: 14px 0 18px; }
+ol.sources { font-size: 12px; margin: 6px 0 0; padding-left: 20px; color: var(--muted); }
+ol.sources li { margin: 2px 0; overflow-wrap: anywhere; }
+ul.plain { list-style: none; padding-left: 0; margin: 2px 0; font-size: 13px; }
+ul.plain li { margin: 2px 0; }
+/* What's working: full text. No line clamp, no ellipsis, no fixed height. */
+ul.full-text { list-style: disc; margin: 0.2rem 0 0; padding-left: 1.2rem; max-width: none; }
+ul.full-text li { display: list-item; overflow: visible; white-space: normal; overflow-wrap: anywhere; text-overflow: clip; -webkit-line-clamp: unset; line-clamp: unset; max-height: none; height: auto; margin: 0 0 0.55rem; font-size: 17px; }
+.gap-card { margin: 0 0 18px; padding: 14px 0 16px; border-top: 1px solid var(--hairline); overflow: visible; max-width: 70ch; }
+.gap-card h3 { font-size: 18px; line-height: 1.3; margin: 0 0 8px; }
+.gap-card p { margin: 0 0 8px; }
+.gap-card .label { display: inline-block; min-width: 7.5em; }
+/* Next-step links: charcoal on the cream page. Underline stays in print. */
+.next-step a { color: #2e2a26; font-size: 17px; font-weight: 400; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.verdict-actions a { color: #2e2a26; font-size: 17px; font-weight: 400; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+/* Drawn box: the embedded PDF fonts have no ballot-box glyph (U+2610). */
+ul.check { list-style: none; padding-left: 0; margin: 2px 0; font-size: 13px; }
+ul.check li { position: relative; padding-left: 1.35em; margin: 2px 0; }
+ul.check li::before { content: ""; position: absolute; left: 0; top: 0.22em; width: 0.72em; height: 0.72em; border: 1px solid currentColor; box-sizing: border-box; }
+table.readiness td .bar-track { margin-top: 4px; }
+
+/* ---------- footer ---------- */
+.colophon { border-top: 1px solid var(--hairline); padding: 28px 0 56px; }
+.colophon .inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.colophon .label { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; }
+
+@media (max-width: 720px) {
+  .inner, .masthead { padding-left: 20px; padding-right: 20px; }
+  .ledger { grid-template-columns: 1fr; gap: 28px; }
+  .band { padding: 56px 0; }
+  .finding-cols, .score-hero { grid-template-columns: 1fr; }
+  .toc { columns: 1; }
+}
+
+/* ---------- print / PDF ---------- */
+@page {
+  size: Letter;
+  margin: 15mm 14mm 16mm;
+  background: #faf6ef;
+  @bottom-left { content: "Portal Mend · Northwind Advisory (sample data) · Portal 1000001 · October 1, 2026"; font-family: "Courier New", Cousine, monospace; font-size: 7.5pt; letter-spacing: 0.14em; text-transform: uppercase; color: #6b6560; }
+  @bottom-right { content: counter(page) " / " counter(pages); font-family: "Courier New", Cousine, monospace; font-size: 7.5pt; letter-spacing: 0.14em; color: #6b6560; }
+}
+@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+@media print {
+  body { font-size: 10pt; line-height: 1.5; background: var(--cream); }
+  .inner, .masthead { max-width: none; padding-left: 0; padding-right: 0; }
+  .cover { min-height: 278mm; height: auto; overflow: visible; display: flex; flex-direction: column; break-after: page; padding: 0 14mm; }
+  .cover > * { width: 100%; margin-left: 0; margin-right: 0; }
+  .cover .masthead { padding-top: 8mm; padding-bottom: 4mm; }
+  .cover .hero { width: auto; margin: 0 -14mm; padding: 8mm 14mm 8mm; break-before: auto; }
+  .cover .hero h1 { font-size: 32pt; margin-bottom: 8pt; }
+  .cover .meta { margin-bottom: 10pt; }
+  .cover .inner { margin: 0; }
+  .cover .titleblock { padding: 4mm 0 0; }
+  .cover .content > * + * { margin-top: 6pt; }
+  .cover .spec { padding: 4pt 6pt 4pt 0; }
+  .cover .spec-value { font-size: 14pt; }
+  /* Keep the Generated line on page 1 with the contents, not alone on page 2. */
+  .cover .colophon { margin-top: 3mm; padding: 2mm 0 0; }
+  .hero h1 { font-size: 40pt; margin-bottom: 18pt; }
+  .hero .dek { font-size: 12pt; }
+  .meta { margin-bottom: 22pt; }
+  .cell { font-size: 7pt; padding: 8pt 10pt; }
+  .band { padding: 9mm 0 0; margin-top: 9mm; border-top: 1px solid var(--hairline); }
+  main > .band:first-child { padding-top: 0; margin-top: 0; border-top: none; }
+  .band.page { break-before: page; padding-top: 0; margin-top: 0; border-top: none; }
+  .band.exec { break-after: page; }
+  .ledger { grid-template-columns: 30mm minmax(0, 1fr); gap: 6mm; }
+  .content > * + * { margin-top: 14pt; }
+  .content > h2 + .lede, .content > h2 + .score-hero { margin-top: 10pt; }
+  .content h2 { font-size: 21pt; break-after: avoid; }
+  .content h3 { font-size: 13pt; break-after: avoid; }
+  .subhead { break-after: avoid; }
+  .lede { font-size: 11.5pt; }
+  .note { font-size: 9pt; }
+  .section-label { font-size: 8pt; }
+  .rail-notes .label { font-size: 7pt; }
+  .spectable { grid-template-columns: repeat(auto-fit, minmax(27mm, 1fr)); }
+  .spec { padding: 10pt 10pt 10pt 0; }
+  .spec-label { font-size: 7pt; }
+  .spec-value { font-size: 18pt; }
+  .spec-value small { font-size: 10pt; }
+  .spec-sub { font-size: 8pt; }
+  .mlabel { font-size: 6.5pt; }
+  .mvalue { font-size: 8.5pt; }
+  .mrow { padding: 7pt 0; }
+  .toc { column-gap: 4mm; }
+  .toc a { font-size: 8pt; line-height: 1.1; }
+  .toc .n { font-size: 7pt; }
+  .toc li { padding: 0; }
+  table.ledger-table { font-size: 9.5pt; }
+  table.compact { font-size: 9pt; }
+  table.ledger-table th, table.ledger-table td { padding: 4.5pt 6pt; }
+  table.compact th, table.compact td { padding: 3.5pt 5pt; }
+  thead { display: table-header-group; }
+  .keep, .dist-grid, .spectable, .score-hero { break-inside: avoid; }
+  .section-head { break-after: avoid; }
+  .band.wide .ledger { grid-template-columns: 1fr; gap: 4mm; }
+  .band.wide .rail { display: flex; align-items: baseline; gap: 6mm; }
+  .band.wide .rail .rule { display: none; }
+  .band.wide .section-label { margin-bottom: 0; }
+  .section-head > * + * { margin-top: 12pt; }
+  .keep > * + * { margin-top: 10pt; }
+  .keep > .subhead + table, .keep > .subhead + .dist-grid { margin-top: 6pt; }
+  .dist-grid { grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .org-chart { gap: 5mm; max-width: 100%; }
+  .org-dept { max-width: 100%; break-inside: auto; }
+  .org-dept-name { font-size: 8pt; }
+  .org-reports { flex-wrap: wrap; max-width: 100%; break-inside: auto; }
+  .org-box { font-size: 9pt; break-inside: avoid; max-width: 42mm; }
+  .org-line { height: 8pt; }
+  .org-person small { font-size: 8pt; }
+  ul.full-text li { font-size: 11pt; overflow: visible; break-inside: auto; page-break-inside: auto; }
+  .gap-card { break-inside: auto; padding: 8pt 0 10pt; }
+  .gap-card h3 { font-size: 13pt; break-after: avoid; }
+  .gap-card p { font-size: 10.5pt; }
+  .next-step a { color: #2e2a26; font-size: 12pt; font-weight: 400; text-decoration: underline; }
+  .verdict-actions a { color: #2e2a26; font-size: 12pt; font-weight: 400; text-decoration: underline; }
+  tr { break-inside: avoid; }
+  .chip { font-size: 7pt; padding: 1pt 5pt; }
+  .status { font-size: 7pt; }
+  .stages { font-size: 8.5pt; }
+  .score-number { font-size: 54pt; }
+  .score-number small { font-size: 16pt; }
+  .score-grade { font-size: 8pt; }
+  .finding { grid-template-columns: 7mm minmax(0, 1fr); gap: 3mm; padding: 11pt 0; }
+  /* Tall finding cards may split across pages (keeping the whole card left large blank gaps at the
+     foot of findings pages); the heading stays with the first evidence lines. */
+  .finding { break-inside: avoid; }
+  .issue-card { display: block; break-inside: auto; page-break-inside: auto; padding: 8pt 0; }
+  .issue-card h3 { font-size: 13pt; margin: 3pt 0 6pt; max-width: none; }
+  .finding-meta, .finding h3 { break-after: avoid; }
+  .finding-cols li, .finding-cols p { break-inside: avoid; }
+  p, li { orphans: 2; widows: 2; }
+  .finding h3 { font-size: 13pt; margin: 3pt 0 8pt; }
+  .finding .fix-n { font-size: 8pt; }
+  .finding-cols { gap: 6mm; }
+  .finding-cols ul { padding-left: 3.5mm; }
+  .finding-cols ul, .finding-cols p { font-size: 9pt; }
+  .finding-cols .label, .finding-meta .label, .sev { font-size: 7pt; }
+  .finding-context { margin-top: 6pt; padding-top: 6pt; gap: 4pt; }
+  .finding-context p { font-size: 9pt; }
+  .finding-context .label { font-size: 7pt; }
+  ul.gaps li { grid-template-columns: 7mm 1fr; gap: 3mm; font-size: 9pt; padding: 7pt 0; break-inside: avoid; }
+  ul.gaps .label { font-size: 8pt; }
+  ul.gaps.ids li { grid-template-columns: 15mm 1fr; }
+  ul.gaps.ids .label { white-space: nowrap; }
+  .colophon .label { font-size: 7pt; }
+  .ref-id { font-size: 8pt; }
+  .hero h1 .h1-sub { font-size: 9pt; margin-top: 8pt; }
+  .screen-only { display: none; }
+  a { text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="cover">
+<p class="sample-notice">Sample report: Northwind Advisory is a made-up company and every number here is invented. It shows what a real report looks like.</p><header class="masthead"><span class="wordmark"><svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jon Martin"><rect x="0" y="2" width="6" height="22" fill="#4A3352"/><rect x="9" y="14" width="17" height="6" fill="#E8A93B"/></svg><span>Jon Martin</span></span><div class="mast-links"><span class="current">Portal Mend</span><span>Field report</span><span>HubSpot</span></div></header>
+<section class="band hero"><div class="inner"><div class="edge">
+<div class="meta"><div class="cell accent">Field report</div><div class="cell">Portal Mend</div><div class="cell">Portal 1000001</div><div class="cell">Status: complete</div></div>
+<h1>Northwind Advisory (sample data)<span class="h1-sub">HubSpot portal 1000001</span></h1>
+<p class="dek">An audit of how the HubSpot account Northwind Advisory (sample data) is configured: data model, data quality, people and seats, automation and marketing assets and security activity. Prepared by Portal Mend.</p>
+</div></div></section>
+<section class="titleblock"><div class="inner ledger">
+<div class="rail"><div class="metaledger">
+<div class="mrow"><span class="label mlabel">Account</span><span class="mvalue">Northwind Advisory (sample data)</span></div>
+<div class="mrow"><span class="label mlabel">Portal ID</span><span class="mvalue">1000001</span></div>
+<div class="mrow"><span class="label mlabel">Date</span><span class="mvalue">October 1, 2026</span></div>
+<div class="mrow"><span class="label mlabel">Prepared by</span><span class="mvalue">Portal Mend</span></div>
+<div class="mrow"><span class="label mlabel">Authorship</span><span class="mvalue">Drafted with AI and checked against your audit data by software.</span></div>
+<div class="mrow"><span class="label mlabel">Account type</span><span class="mvalue">Standard</span></div>
+<div class="mrow"><span class="label mlabel">Filed under</span><span class="mvalue filed">HubSpot portal audit</span></div>
+</div></div>
+<div class="content">
+<div class="spectable"><div class="spec"><span class="label spec-label">Findings</span><span class="spec-value">14</span><span class="spec-sub">1 critical or high</span></div><div class="spec"><span class="label spec-label">Modules</span><span class="spec-value">12</span><span class="spec-sub">all ok · 11 report sections</span></div><div class="spec"><span class="label spec-label">Overall score</span><span class="spec-value">84<small> / 100</small></span><span class="spec-sub">Grade B</span></div></div>
+<div><span class="label toc-label">Contents</span><ol class="toc"><li><span class="label n">01</span><a href="#s-executive-summary">Executive summary</a></li><li><span class="label n">02</span><a href="#s-roadmap">Roadmap</a></li><li><span class="label n">03</span><a href="#s-findings">Issues</a></li><li><span class="label n">04</span><a href="#s-usage-gaps">Usage gaps</a></li><li><span class="label n">05</span><a href="#s-ai-readiness">AI readiness (Context Home)</a></li><li><span class="label n">06</span><a href="#s-trends">Since the last audit</a></li><li><span class="label n">07</span><a href="#s-scorecard">Scorecard</a></li><li><span class="label n">08</span><a href="#s-account">Account</a></li><li><span class="label n">09</span><a href="#s-recordCounts">Record counts</a></li><li><span class="label n">10</span><a href="#s-properties">Properties</a></li><li><span class="label n">11</span><a href="#s-dataQuality">Data quality</a></li><li><span class="label n">12</span><a href="#s-people">People and seats</a></li><li><span class="label n">13</span><a href="#s-customObjectSchemas">Custom objects</a></li><li><span class="label n">14</span><a href="#s-workflows">Workflows</a></li><li><span class="label n">15</span><a href="#s-lists">Lists (segments)</a></li><li><span class="label n">16</span><a href="#s-forms">Forms</a></li><li><span class="label n">17</span><a href="#s-marketingEmails">Marketing emails</a></li><li><span class="label n">18</span><a href="#s-security">Security and account activity</a></li><li><span class="label n">19</span><a href="#s-user-survey">What users would skip</a></li><li><span class="label n">20</span><a href="#s-best-practices">Best practices</a></li><li><span class="label n">21</span><a href="#s-findings-index">Findings index</a></li><li><span class="label n">22</span><a href="#s-method">Method</a></li></ol></div>
+</div></div></section>
+<footer class="colophon"><div class="inner"><span class="label">Drafted with AI and checked against your audit data by software. · thejonmartin.com</span><span class="label">Generated October 1, 2026 at 9:00 AM EDT</span></div></footer>
+</div>
+<main id="main">
+<section class="band exec" id="s-executive-summary"><div class="inner ledger">
+<div class="rail"><span class="label section-label">01 / Executive summary</span><div class="rule"></div></div>
+<div class="content"><div class="keep section-head"><h2>Executive summary</h2><p class="lede">Scores, the five issues to handle first, seats, and the next step. Each issue is written once on its card.</p>
+</div>
+<div class="subhead"><h3>What’s working</h3></div><ul class="full-text"><li>No duplicate property labels</li><li>Records of deactivated users are reassigned</li><li>Lead capture uses HubSpot forms that are maintained</li></ul>
+<div class="spectable"><div class="spec"><span class="label spec-label">Overall score</span><span class="spec-value">84<small> / 100</small></span><span class="spec-sub">Grade B</span></div><div class="spec"><span class="label spec-label">AI readiness (our estimate)</span><span class="spec-value">58<small> / 100</small></span><span class="spec-sub">Estimate, not HubSpot’s score</span></div></div>
+<div class="subhead"><h3>Issues</h3></div><ul class="plain"><li><a href="#card-F-08">F-08 Logins and access</a></li><li><a href="#card-F-05">F-05 Custom properties</a></li><li><a href="#card-F-03">F-03 Owners and key fields</a></li><li><a href="#card-F-09">F-09 Workflows</a></li><li><a href="#card-F-10">F-10 Lists</a></li></ul>
+<div class="subhead"><h3>Seats</h3></div><p>3 of 14 users have not logged in during the review window, and 2 of them hold a paid seat. Check whether those seats still need to be paid for.</p>
+<div class="next-step">
+<div class="subhead"><h3>Your next step</h3></div><p>Start with F-05 Custom properties. <a href="#s-roadmap">See the roadmap</a> for the order. Nothing changes in your portal unless you approve it.</p>
+<ul class="plain"><li><a href="mailto:jon@thejonmartin.com?subject=Question%20about%20our%20portal%20audit">Ask Jon</a></li></ul>
+<ul class="plain"><li><a href="https://audit.example/audit/roi?t=sample">Add cost inputs</a> if you want a dollar range on the issue cards. Every question is a range, and N/A shows no dollar figure.</li><li><a href="https://audit.example/audit/survey?t=sample">Share the user survey</a> with the people who use HubSpot. Answers are anonymous.</li></ul>
+</div>
+</div></div></section>
+<section class="band " id="s-roadmap"><div class="inner ledger">
+<div class="rail"><span class="label section-label">02 / Roadmap</span><div class="rule"></div></div>
+<div class="content"><div class="keep section-head"><h2>Roadmap</h2><p class="lede">Three phases. Each row is one issue card, with the owner, the effort, and whether Fixer can do the work.</p>
+</div>
+<div class="subhead"><h3>Phase 1 — Fixer cleanup</h3><span class="label">Needs your approval</span></div>
+<ul class="plain"><li><strong><a href="#card-F-05">F-05 Custom properties</a></strong><br><span class="muted">F-05. Owner: RevOps. Effort: Under an hour of work. Fixer: Partly.</span></li></ul>
+<p class="note">Fixes are part of the Portal Mend app, on the same install. Fixes run only after a person approves them. Nothing changes in your portal unless you approve it.</p>
+<div class="subhead"><h3>Phase 2 — Guided fixes</h3><span class="label">Needs your approval</span></div>
+<ul class="plain"><li><strong><a href="#card-F-03">F-03 Owners and key fields</a></strong><br><span class="muted">F-03. Owner: RevOps. Effort: A few hours of work. Fixer: Yes.</span></li><li><strong><a href="#card-F-08">F-08 Logins and access</a></strong><br><span class="muted">F-08. Owner: Super Admin. Effort: A few hours of work. Fixer: No.</span></li><li><strong><a href="#card-F-10">F-10 Lists</a></strong><br><span class="muted">F-10. Owner: RevOps. Effort: More than a day of work. Fixer: No.</span></li></ul>
+<p class="note">Approve these in the Fixer before anything runs. Nothing changes in your portal unless you approve it.</p>
+<div class="subhead"><h3>Phase 3 — Automation and process</h3><span class="label">Needs your approval</span></div>
+<ul class="plain"><li><strong><a href="#card-F-09">F-09 Workflows</a></strong><br><span class="muted">F-09. Owner: RevOps. Effort: More than a day of work. Fixer: No.</span></li></ul>
+<p class="note">Plan these after the cleanup.</p>
+</div></div></section>
+<section class="band " id="s-findings"><div class="inner ledger">
+<div class="rail"><span class="label section-label">03 / Issues</span><div class="rule"></div></div>
+<div class="content"><div class="keep section-head"><h2>Issues</h2></div>
+<div class="issue-card" id="card-F-03">
+<div class="keep"><div class="subhead"><h3>F-03 Owners and key fields</h3><span class="label">RevOps · A few hours of work · Fixer: Yes</span></div>
+<div class="subhead"><h3>Evidence</h3></div><p><strong>Low fill rates on key deals fields</strong> <span class="ref-id">DQ-001</span></p>
+<ul class="plain"><li>deals (610 records): amount 55% (target 80%, 274 missing); closedate 50% (target 90%, 305 missing); hubspot_owner_id 75% (target 80%, 152 missing)</li></ul>
+<p class="note"><span class="label">Cost range</span> $4,110,000–$13,700,000. 274 deals missing amount × client-provided average deal size $15,000–$50,000 = $4,110,000–$13,700,000. This is pipeline value on deals missing amount, not closed-lost revenue. <span class="muted">Deals missing amount: 274 (audit count); Average deal size: $15,000–$50,000 (client-provided)</span></p>
+<p><strong>Low fill rates on key tickets fields</strong> <span class="ref-id">DQ-001</span></p>
+<ul class="plain"><li>tickets (1240 records): hubspot_owner_id 30% (target 80%, 868 missing)</li></ul>
+<div class="subhead"><h3>Standard</h3></div><ul class="plain"><li>Every record has an owner <span class="ref-id">BP-DQ-02</span> fail</li><li>Deals carry amount, close date, company and contact <span class="ref-id">BP-DQ-03</span> partial</li><li>Service tickets are owned and moved through a pipeline <span class="ref-id">BP-SP-04</span> fail</li></ul>
+<p><span class="label">Why it matters</span> Reports, segments, and assignment that depend on these fields are working from a partial picture.</p>
+<div class="subhead"><h3>Fix steps</h3></div><ol class="plain"><li>CRM → the object named above (Contacts, Companies, Deals, or Tickets). If More is in the top bar, open it first. Filter to records missing the field.</li><li>RevOps backfills the missing values, then requires the field on the form or on the pipeline stage that creates the record. Stage requirements are under Settings → Data Management → Objects → Pipelines, on that stage.</li></ol>
+<p class="note">Who does this: RevOps.</p>
+<p class="note">Owner: RevOps. Effort: A few hours of work. Fixer: Yes.</p>
+<p class="note">Related: <span class="ref-id">DQ-001</span> <span class="ref-id">BP-DQ-02</span> <span class="ref-id">BP-DQ-03</span> <span class="ref-id">BP-SP-04</span> <span class="ref-id">PLAN-02</span> <span class="ref-id">PLAN-04</span> <span class="ref-id">PLAN-11</span></p>
+</div>
+<div class="issue-card" id="card-F-04">
+<div class="subhead"><h3>F-04 Forms and lead capture</h3><span class="label">RevOps · A few hours of work · Fixer: No</span></div>
+<div class="spectable"><div class="spec"><span class="label spec-label">Forms</span><span class="spec-value">1</span></div><div class="spec"><span class="label spec-label">HubSpot</span><span class="spec-value">0</span></div><div class="spec"><span class="label spec-label">Captured</span><span class="spec-value">0</span></div><div class="spec"><span class="label spec-label">No lifecycle</span><span class="spec-value">—</span></div><div class="spec"><span class="label spec-label">Notify nobody</span><span class="spec-value">—</span></div><div class="spec"><span class="label spec-label">HubSpot forms with 0 fields</span><span class="spec-value">0</span></div><div class="spec"><span class="label spec-label">Near-duplicate names</span><span class="spec-value">0</span></div></div>
+<div class="subhead"><h3>HubSpot forms</h3></div>
+<p class="note">No HubSpot forms in this report.</p>
+<p class="note">A captured form’s updated date is the form definition date. Submission counts were not assessed, so an older definition date does not show whether the form still receives submissions. See Method.</p>
+<p class="note">The form register is in forms.csv, next to this report.</p>
+<p class="note">Owner: RevOps. Effort: A few hours of work. Fixer: No.</p>
+</div>
+<div class="issue-card" id="card-F-05">
+<div class="subhead"><h3>F-05 Custom properties</h3><span class="label">RevOps · Under an hour of work · Fixer: Partly</span></div>
+<div class="subhead"><h3>Evidence</h3></div><p><strong>Custom properties without descriptions</strong> <span class="ref-id">DM-001</span></p>
+<ul class="plain"><li>4 of 8 custom properties (50%) have no description</li><li>By object: contacts: 4/8</li></ul>
+<p><strong>Custom properties in HubSpot&#39;s default property groups</strong> <span class="ref-id">DM-003</span></p>
+<ul class="plain"><li>2 custom properties sit in default groups</li><li>contacts: 2 in contactinformation</li></ul>
+<p><strong>Unused custom properties</strong> <span class="ref-id">DQ-002</span></p>
+<ul class="plain"><li>5 of 10 checked custom properties have no value on any record (50%)</li><li>contacts: 5 (a, b, c, d, e)</li></ul>
+<p class="note"><span class="label">Cost range</span> $9,360–$97,500. Client-provided: 6–15 people × 2–5 hours per week × $75–$125/hour × 52 weeks = $46,800–$487,500 per year of avoidable HubSpot work. This finding is 1 of 5 open time-related findings. An even share, which is not a measured split of hours, is $9,360–$97,500. <span class="muted">People doing the work: 6–15 (client-provided); Hours per person per week: 2–5 hours (client-provided); Loaded hourly cost: $75–$125 (client-provided); Open time-related findings: 5 (audit count)</span></p>
+<p><strong>Custom objects in use</strong> <span class="ref-id">DM-006</span></p>
+<ul class="plain"><li>1 custom object(s): widgets</li></ul>
+<article class="gap-card">
+<h3>Custom objects defined but barely used <span class="ref-id">GAP-02</span></h3>
+<p><span class="label">Has</span> 1 custom object(s) defined</p>
+<p><span class="label">Uses</span> widgets: 2 records</p>
+<p><span class="label">What it means</span> Records on each custom object. Fires when any defined object has fewer than 10 records.</p>
+<p><span class="label">Next step</span> Confirm which process or integration should populate each object. Finish it, or retire the object.</p>
+<p class="note">What we measured: Records on each custom object. Fires when any defined object has fewer than 10 records.</p><p class="note">Examples: <code class="ident">widgets</code>.</p><p class="note">Where to check in HubSpot: Custom objects. <a href="https://knowledge.hubspot.com/object-settings/create-custom-objects">https://knowledge.hubspot.com/object-settings/create-custom-objects</a></p><p class="note">Improvement plan: PLAN-06.</p>
+</article>
+<article class="gap-card">
+<h3>Custom fields built but never filled <span class="ref-id">GAP-03</span></h3>
+<p><span class="label">Has</span> 10 custom properties checked</p>
+<p><span class="label">Uses</span> 5 have no value on any record (50%)</p>
+<p><span class="label">What it means</span> Custom properties with no value on any record, divided by custom properties checked. Fires when that share is at least 25%.</p>
+<p><span class="label">Next step</span> Archive fields nobody fills. For the ones that matter, add them to forms, record layouts, or the integration that should write them.</p>
+<p class="note">What we measured: Custom properties with no value on any record, divided by custom properties checked. Fires when that share is at least 25%.</p><p class="note">Examples: <code class="ident">a</code>; <code class="ident">b</code>; <code class="ident">c</code>; <code class="ident">d</code>; <code class="ident">e</code>.</p><p class="note">Where to check in HubSpot: Property settings. <a href="https://knowledge.hubspot.com/properties/create-and-edit-properties">https://knowledge.hubspot.com/properties/create-and-edit-properties</a></p><p class="note">Improvement plan: PLAN-07. Question: Q-01, Q-02, Q-03, Q-04, Q-05.</p>
+</article>
+<div class="subhead"><h3>Empty custom properties</h3></div><table class="ledger-table "><thead><tr><th>Object</th><th>Label</th><th>Internal name</th><th>Where</th></tr></thead><tbody><tr><td class="">contacts</td><td class="">a</td><td class=""><code class="ident">a</code></td><td class="">See F-05</td></tr>
+<tr><td class="">contacts</td><td class="">b</td><td class=""><code class="ident">b</code></td><td class="">See F-05</td></tr>
+<tr><td class="">contacts</td><td class="">c</td><td class=""><code class="ident">c</code></td><td class="">See F-05</td></tr>
+<tr><td class="">contacts</td><td class="">d</td><td class=""><code class="ident">d</code></td><td class="">See F-05</td></tr>
+<tr><td class="">contacts</td><td class="">e</td><td class=""><code class="ident">e</code></td><td class="">See F-05</td></tr></tbody></table>
+<div class="subhead"><h3>Standard</h3></div><ul class="plain"><li>Every custom property has a description <span class="ref-id">BP-DM-01</span> partial</li><li>Custom properties live in named custom groups <span class="ref-id">BP-DM-02</span> partial</li><li>Custom objects hold real data <span class="ref-id">BP-DM-04</span> fail</li><li>Unused custom properties are archived <span class="ref-id">BP-DQ-05</span> fail</li></ul>
+<p><span class="label">Why it matters</span> A custom field with no description gets reused for a second meaning, and the two uses overwrite each other. Custom fields left in HubSpot’s default groups are hard to find, and they sit next to fields the team did not create. Empty custom fields still show up in forms, views, and the property picker, and they count toward the property limit. A custom object with no written owner is easy to break the next time someone edits its properties or associations.</p>
+<div class="subhead"><h3>Fix steps</h3></div><ol class="plain"><li>Settings → Properties. Select the object, open each custom property in the counts above, and open the Documentation tab.</li><li>RevOps writes one line: what the field means, who owns it, and which process writes it.</li><li>Settings → Properties. Select the object and open each custom property in the counts above.</li><li>On the Details tab, RevOps moves the field out of the default group into a group named for the team or the process.</li><li>Settings → Properties. Select the object and open each empty custom property named above.</li><li>RevOps asks the owner whether it is still needed, and archives the ones that are not. Archived properties can be restored for 90 days.</li><li>Data Management → Data Model. If More is in the top bar, open it first. Open each custom object named above.</li><li>RevOps writes the purpose, the owner, and which integration creates the records.</li></ol>
+<p class="note">Who does this: RevOps.</p>
+<div class="subhead"><h3>Questions</h3></div><ul class="plain"><li><span class="ref-id">Q-01</span> Is the contacts property &quot;a&quot; (a) still needed, or should it be archived?</li><li><span class="ref-id">Q-02</span> Is the contacts property &quot;b&quot; (b) still needed, or should it be archived?</li><li><span class="ref-id">Q-03</span> Is the contacts property &quot;c&quot; (c) still needed, or should it be archived?</li><li><span class="ref-id">Q-04</span> Is the contacts property &quot;d&quot; (d) still needed, or should it be archived?</li><li><span class="ref-id">Q-05</span> Is the contacts property &quot;e&quot; (e) still needed, or should it be archived?</li></ul>
+<p class="note">Owner: RevOps. Effort: Under an hour of work. Fixer: Partly.</p>
+<p class="note">Related: <span class="ref-id">DM-001</span> <span class="ref-id">DM-003</span> <span class="ref-id">DQ-002</span> <span class="ref-id">DM-006</span> <span class="ref-id">GAP-02</span> <span class="ref-id">GAP-03</span> <span class="ref-id">BP-DM-01</span> <span class="ref-id">BP-DM-02</span> <span class="ref-id">BP-DM-04</span> <span class="ref-id">BP-DQ-05</span> <span class="ref-id">PLAN-06</span> <span class="ref-id">PLAN-07</span> <span class="ref-id">PLAN-13</span> <span class="ref-id">PLAN-14</span> <span class="ref-id">Q-01</span> <span class="ref-id">Q-02</span> <span class="ref-id">Q-03</span> <span class="ref-id">Q-04</span> <span class="ref-id">Q-05</span></p>
+</div>
+<div class="issue-card" id="card-F-07">
+<div class="subhead"><h3>F-07 Legacy apps and keys</h3><span class="label">Super Admin · Under an hour of work · Fixer: No</span></div>
+<div class="subhead"><h3>Evidence</h3></div><p><strong>Integrations installed in the review window</strong> <span class="ref-id">INT-004</span></p>
+<ul class="plain"><li>2 integration install event(s) in the last 90 days</li></ul>
+<div class="subhead"><h3>Standard</h3></div><ul class="plain"><li>Connected apps are reviewed <span class="ref-id">BP-GOV-07</span> partial</li></ul>
+<p><span class="label">Why it matters</span> An app installed in the review window needs an owner and a check that its access matches the job.</p>
+<div class="subhead"><h3>Fix steps</h3></div><ol class="plain"><li>Settings → Integrations → Connected Apps. Open each install from the review window. The count is above.</li><li>The Super Admin confirms the app is approved and has an owner. This is a review, not a fail.</li></ol>
+<p class="note">Who does this: Super Admin.</p>
+<p class="note">Owner: Super Admin. Effort: Under an hour of work. Fixer: No.</p>
+<p class="note">Related: <span class="ref-id">INT-004</span> <span class="ref-id">BP-GOV-07</span> <span class="ref-id">PLAN-09</span></p>
+</div>
+<div class="issue-card" id="card-F-08">
+<div class="subhead"><h3>F-08 Logins and access</h3><span class="label">Super Admin · A few hours of work · Fixer: No</span></div>
+<div class="subhead"><h3>Evidence</h3></div><p><strong>Too many super admins</strong> <span class="ref-id">GOV-003</span></p>
+<ul class="plain"><li>5 of 14 users (35.7%) are super admins. Allowed for 14 users: 2.</li></ul>
+<p><strong>No permission sets (roles) in use</strong> <span class="ref-id">GOV-002</span></p>
+<ul class="plain"><li>0 permission sets; 9 non-admin user(s) have individually configured permissions</li></ul>
+<p><strong>Failed logins in the review window</strong> <span class="ref-id">GOV-005</span></p>
+<ul class="plain"><li>35 of 940 login attempts failed in the last 90 days (3.7%)</li><li>Failed logins by country: US: 28, RO: 7</li></ul>
+<p><strong>Users with no login in the review window</strong> <span class="ref-id">GOV-006</span></p>
+<ul class="plain"><li>3 of 14 users have no login in the last 90 days</li><li>2 on paid seats</li></ul>
+<p class="note"><span class="label">Cost range</span> $9,360–$97,500. Client-provided: 6–15 people × 2–5 hours per week × $75–$125/hour × 52 weeks = $46,800–$487,500 per year of avoidable HubSpot work. This finding is 1 of 5 open time-related findings. An even share, which is not a measured split of hours, is $9,360–$97,500. <span class="muted">People doing the work: 6–15 (client-provided); Hours per person per week: 2–5 hours (client-provided); Loaded hourly cost: $75–$125 (client-provided); Open time-related findings: 5 (audit count)</span></p>
+<article class="gap-card">
+<h3>Paid seats with no logins <span class="ref-id">GAP-04</span></h3>
+<p><span class="label">Has</span> 2 user(s) on paid seats</p>
+<p><span class="label">Uses</span> no login in 90 days</p>
+<p><span class="label">What it means</span> Users on a paid hub seat whose id is absent from logins in the last 90 days. Names and email addresses are not listed.</p>
+<p><span class="label">Next step</span> Reassign or remove paid seats from users who are not logging in.</p>
+<p class="note">What we measured: Users on a paid hub seat whose id is absent from logins in the last 90 days. Names and email addresses are not listed.</p><p class="note">Examples: <code class="ident">service-professional</code>; <code class="ident">sales-enterprise</code>.</p><p class="note">Where to check in HubSpot: Account name, then Account &amp; Billing, then Seats. Login history is in account activity: <a href="https://knowledge.hubspot.com/account-management/view-and-export-account-activity-history">https://knowledge.hubspot.com/account-management/view-and-export-account-activity-history</a> <a href="https://knowledge.hubspot.com/account/manage-your-hubspot-subscription">https://knowledge.hubspot.com/account/manage-your-hubspot-subscription</a></p><p class="note">Improvement plan: PLAN-03.</p>
+</article>
+<div class="subhead"><h3>Super admins</h3></div><p class="note">Allowed for 14 users: 2</p><table class="ledger-table "><thead><tr><th>Role</th><th class="num">Count</th><th>Where</th></tr></thead><tbody><tr><td class="">Super admin</td><td class="num">5</td><td class="">See F-08</td></tr></tbody></table></div>
+<div class="keep"><div class="subhead"><h3>Standard</h3></div><ul class="plain"><li>Super admins within 2 or 10% of users <span class="ref-id">BP-GOV-01</span> fail</li><li>Non-admin users get access through permission sets <span class="ref-id">BP-GOV-02</span> fail</li><li>Idle users are removed and seats reclaimed <span class="ref-id">BP-GOV-05</span> fail</li></ul>
+<p><span class="label">Why it matters</span> Each extra super admin can export the portal, install apps, and change security. Access set one person at a time is hard to review, and it drifts from the job the person actually does. A run of failed logins is either someone locked out or someone trying passwords that are not theirs. A paid seat with no login in the review window is a cost, and an idle login is an open door.</p>
+<div class="subhead"><h3>Fix steps</h3></div><ol class="plain"><li>Settings → Users &amp; Teams. Compare the super admin count above with the allowance in that same line.</li><li>The Super Admin moves people who do not need full access onto a permission set.</li><li>Settings → Users &amp; Teams → Permission Sets. The count of people without a set is above.</li><li>The Super Admin creates a permission set per job and assigns it to each non-admin user.</li><li>Settings → Account Management → Audit Logs → Login History. Filter to failed logins and read the countries in the counts above.</li><li>The Super Admin reviews the failures with the people who hit them, and requires two-factor authentication or single sign-on under Settings → Account Management → Security.</li><li>Settings → Users &amp; Teams. Match the users in the counts above to a current job.</li><li>The Super Admin deactivates anyone who has left, and reassigns their records first.</li></ol>
+<p>Keep super admins to 2 or 10% of users, whichever is higher; give others a permission set. Super admins can export all data, install apps and change security settings.</p>
+<p class="note">Who does this: Super Admin.</p>
+<p class="note">Owner: Super Admin. Effort: A few hours of work. Fixer: No.</p>
+<p class="note">Related: <span class="ref-id">GOV-003</span> <span class="ref-id">GOV-002</span> <span class="ref-id">GOV-005</span> <span class="ref-id">GOV-006</span> <span class="ref-id">GAP-04</span> <span class="ref-id">BP-GOV-01</span> <span class="ref-id">BP-GOV-02</span> <span class="ref-id">BP-GOV-05</span> <span class="ref-id">PLAN-01</span> <span class="ref-id">PLAN-03</span> <span class="ref-id">PLAN-05</span></p>
+</div>
+<div class="issue-card" id="card-F-09">
+<div class="subhead"><h3>F-09 Workflows</h3><span class="label">RevOps · More than a day of work · Fixer: No</span></div>
+<div class="subhead"><h3>Evidence</h3></div><p><strong>Inactive workflows</strong> <span class="ref-id">AUTO-001</span></p>
+<ul class="plain"><li>7 of 24 workflows are off (29.2%)</li><li>Off: &quot;Old webinar follow-up&quot;, &quot;Q2 2024 promo&quot;, &quot;Lead rotation (test)&quot;, &quot;Renewal reminder v1&quot;, &quot;Onboarding nurture (copy)&quot;, &quot;Newsletter welcome&quot; (+1 more)</li></ul>
+<p class="note"><span class="label">Cost range</span> $9,360–$97,500. Client-provided: 6–15 people × 2–5 hours per week × $75–$125/hour × 52 weeks = $46,800–$487,500 per year of avoidable HubSpot work. This finding is 1 of 5 open time-related findings. An even share, which is not a measured split of hours, is $9,360–$97,500. <span class="muted">People doing the work: 6–15 (client-provided); Hours per person per week: 2–5 hours (client-provided); Loaded hourly cost: $75–$125 (client-provided); Open time-related findings: 5 (audit count)</span></p>
+<div class="subhead"><h3>Disabled workflows</h3></div><table class="ledger-table "><thead><tr><th>Workflow</th><th>Where</th></tr></thead><tbody><tr><td class="">Old webinar follow-up</td><td class="">See F-09</td></tr>
+<tr><td class="">Q2 2024 promo</td><td class="">See F-09</td></tr>
+<tr><td class="">Lead rotation (test)</td><td class="">See F-09</td></tr>
+<tr><td class="">Renewal reminder v1</td><td class="">See F-09</td></tr>
+<tr><td class="">Onboarding nurture (copy)</td><td class="">See F-09</td></tr>
+<tr><td class="">Newsletter welcome</td><td class="">See F-09</td></tr>
+<tr><td class="">Trial expiry alert</td><td class="">See F-09</td></tr></tbody></table></div>
+<div class="subhead"><h3>Standard</h3></div><ul class="plain"><li>Workflows that are off are cleaned up <span class="ref-id">BP-AUTO-01</span> partial</li></ul>
+<p><span class="label">Why it matters</span> Workflows that are off are either a process that stopped or a process someone still expects to run.</p>
+<div class="subhead"><h3>Fix steps</h3></div><ol class="plain"><li>Automation → Workflows. If More is in the top bar, open it first. Filter to Off, or open the Unused tab. The names and counts are above.</li><li>RevOps turns back on the ones that should run, and deletes the rest after saving any logic worth keeping. Deleted workflows can be restored for 90 days.</li></ol>
+<p class="note">Who does this: RevOps.</p>
+<div class="subhead"><h3>Questions</h3></div><ul class="plain"><li><span class="ref-id">Q-06</span> Should the workflow &quot;Old webinar follow-up&quot; be turned on or deleted?</li><li><span class="ref-id">Q-07</span> Should the workflow &quot;Q2 2024 promo&quot; be turned on or deleted?</li><li><span class="ref-id">Q-08</span> Should the workflow &quot;Lead rotation (test)&quot; be turned on or deleted?</li></ul>
+<p class="note">Owner: RevOps. Effort: More than a day of work. Fixer: No.</p>
+<p class="note">Related: <span class="ref-id">AUTO-001</span> <span class="ref-id">BP-AUTO-01</span> <span class="ref-id">PLAN-10</span> <span class="ref-id">Q-06</span> <span class="ref-id">Q-07</span> <span class="ref-id">Q-08</span></p>
+</div>
+<div class="issue-card" id="card-F-10">
+<div class="subhead"><h3>F-10 Lists</h3><span class="label">RevOps · More than a day of work · Fixer: No</span></div>
+<div class="subhead"><h3>Evidence</h3></div><p><strong>Stale lists (segments)</strong> <span class="ref-id">AUTO-003</span></p>
+<ul class="plain"><li>1 of 4 lists have had no update or membership change in 180+ days</li><li>1 of those are not used by any workflow, email or other asset</li></ul>
+<p class="note"><span class="label">Cost range</span> $9,360–$97,500. Client-provided: 6–15 people × 2–5 hours per week × $75–$125/hour × 52 weeks = $46,800–$487,500 per year of avoidable HubSpot work. This finding is 1 of 5 open time-related findings. An even share, which is not a measured split of hours, is $9,360–$97,500. <span class="muted">People doing the work: 6–15 (client-provided); Hours per person per week: 2–5 hours (client-provided); Loaded hourly cost: $75–$125 (client-provided); Open time-related findings: 5 (audit count)</span></p>
+<p><strong>Empty lists</strong> <span class="ref-id">AUTO-004</span></p>
+<ul class="plain"><li>1 of 4 lists have 0 members</li></ul>
+<p class="note"><span class="label">Cost range</span> $9,360–$97,500. Client-provided: 6–15 people × 2–5 hours per week × $75–$125/hour × 52 weeks = $46,800–$487,500 per year of avoidable HubSpot work. This finding is 1 of 5 open time-related findings. An even share, which is not a measured split of hours, is $9,360–$97,500. <span class="muted">People doing the work: 6–15 (client-provided); Hours per person per week: 2–5 hours (client-provided); Loaded hourly cost: $75–$125 (client-provided); Open time-related findings: 5 (audit count)</span></p>
+<article class="gap-card">
+<h3>Lists built but stale or empty <span class="ref-id">GAP-01</span></h3>
+<p><span class="label">Has</span> 4 lists</p>
+<p><span class="label">Uses</span> 1 stale, 1 empty, 2 unreferenced</p>
+<p><span class="label">What it means</span> Stale lists plus empty lists, divided by all lists. Fires when that share is at least 30%.</p>
+<p><span class="label">Next step</span> Delete unreferenced stale or empty lists, and fix filters on active lists that should have members.</p>
+<p class="note">What we measured: Stale lists plus empty lists, divided by all lists. Fires when that share is at least 30%.</p><p class="note">Where to check in HubSpot: Segments (lists). <a href="https://knowledge.hubspot.com/segments/create-active-or-static-lists">https://knowledge.hubspot.com/segments/create-active-or-static-lists</a></p><p class="note">Improvement plan: PLAN-12.</p>
+</article>
+<div class="subhead"><h3>Standard</h3></div><ul class="plain"><li>Lists (segments) are maintained <span class="ref-id">BP-AUTO-03</span> fail</li></ul>
+<p><span class="label">Why it matters</span> Segments that have not changed, and that nothing uses, make the segment library harder to trust. A segment with no members reaches nobody, including any email that still points at it.</p>
+<div class="subhead"><h3>Fix steps</h3></div><ol class="plain"><li>CRM → Segments. If More is in the top bar, open it first. Sort by last updated. The stale count is above.</li><li>RevOps deletes the ones nothing references and puts the rest in folders by owner.</li><li>CRM → Segments. If More is in the top bar, open it first. Open each empty segment. The count is above.</li><li>RevOps fixes the filters or deletes the segment after checking that no email uses it.</li></ol>
+<p class="note">Who does this: RevOps.</p>
+<p class="note">Owner: RevOps. Effort: More than a day of work. Fixer: No.</p>
+<p class="note">Related: <span class="ref-id">AUTO-003</span> <span class="ref-id">AUTO-004</span> <span class="ref-id">GAP-01</span> <span class="ref-id">BP-AUTO-03</span> <span class="ref-id">PLAN-12</span></p>
+</div>
+<div class="issue-card" id="card-F-16">
+<div class="subhead"><h3>F-16 Teams</h3><span class="label">RevOps · A few hours of work · Fixer: No</span></div>
+<div class="subhead"><h3>Standard</h3></div><ul class="plain"><li>Teams mirror the organisation <span class="ref-id">BP-GOV-03</span> partial</li></ul>
+<p class="note">Owner: RevOps. Effort: A few hours of work. Fixer: No.</p>
+<p class="note">Related: <span class="ref-id">BP-GOV-03</span> <span class="ref-id">PLAN-08</span></p>
+</div>
+</div></div></section>
+<section class="band " id="s-usage-gaps"><div class="inner ledger">
+<div class="rail"><span class="label section-label">04 / Usage gaps</span><div class="rule"></div></div>
+<div class="content"><div class="keep section-head"><h2>Usage gaps</h2><p class="lede">4 places where the portal has a capability that is not being used.</p>
+</div>
+<p class="note">Hub tiers are inferred from user seat names. Partner seats are partner or agency access, not a paid hub seat.</p><p class="note">Not assessed: Product library use on quotes and line items (quotes or line item counts are not in this report)</p><p class="note">Not assessed: Sequences (not assessed: the optional sequences permission was not granted, so the sequence count was not read)</p><p class="note">Not assessed: Marketing contacts (limits module not available)</p><p class="note">Not assessed: Form submission counts for captured (non-HubSpot) forms are not assessed. The forms API returns the form name, type, and dates, not a submission total (https://developers.hubspot.com/docs/api-reference/2026-09-beta/marketing/forms/get-form). The submissions endpoint returns each submission&#39;s fields, which this audit does not read (https://developers.hubspot.com/docs/api-reference/legacy/marketing/forms/v1/get-form-integrations-v1-submissions-forms-form_guid). An older analytics report can return a submissions total (https://developers.hubspot.com/docs/api-reference/legacy/reporting/reports/get-analytics-v2-reports-object_type-time_period), but it is not the forms permission, and the published schema does not say the rows are captured forms.</p><p class="note">Not assessed: Sequences and custom reports stay not assessed unless their reads succeed. A readable hub with no matching paid seat is GOV-010 (advisory). Seat names still do not list the subscription.</p><p class="note">Not assessed: Seat-based gaps (no hub seat names found on users)</p><article class="gap-card">
+<h3>Lists built but stale or empty <span class="ref-id">GAP-01</span></h3>
+<p class="note">See <a href="#card-F-10">F-10 Lists</a>.</p>
+</article>
+<article class="gap-card">
+<h3>Custom objects defined but barely used <span class="ref-id">GAP-02</span></h3>
+<p class="note">See <a href="#card-F-05">F-05 Custom properties</a>.</p>
+</article>
+<article class="gap-card">
+<h3>Custom fields built but never filled <span class="ref-id">GAP-03</span></h3>
+<p class="note">See <a href="#card-F-05">F-05 Custom properties</a>.</p>
+</article>
+<article class="gap-card">
+<h3>Paid seats with no logins <span class="ref-id">GAP-04</span></h3>
+<p class="note">See <a href="#card-F-08">F-08 Logins and access</a>.</p>
+</article>
+</div></div></section>
+<section class="band page" id="s-ai-readiness"><div class="inner ledger">
+<div class="rail"><span class="label section-label">05 / AI readiness (Context Home)</span><div class="rule"></div></div>
+<div class="content"><div class="keep section-head"><h2>AI readiness (Context Home)</h2><p class="lede">How ready this portal’s data is for HubSpot’s AI (Breeze), scored from the four inputs HubSpot names for high-quality context: actively populated CRM fields, logged activity, connected integrations and configured team settings. <strong>Estimate, not HubSpot’s score.</strong> Open issues are written once on the issue cards.</p>
+<div class="spectable"><div class="spec"><span class="label spec-label">Our estimate</span><span class="spec-value">58<small>/100</small></span><span class="spec-sub">Estimate, not HubSpot’s score · developing</span></div><div class="spec"><span class="label spec-label">HubSpot Context Home score</span><span class="spec-value">—</span><span class="spec-sub">Not entered (no API); enter it by hand</span></div></div></div>
+
+<p class="note">HubSpot’s own Context Home completeness score has not been entered. Read it in HubSpot (Agents › Agent Hub › Context) and enter it to see the two side by side.</p>
+<div class="keep"><div class="subhead"><h3>Sub-scores and evidence</h3></div>
+<table class="ledger-table readiness"><thead><tr><th>Input (HubSpot’s wording)</th><th class="num">Sub-score</th><th>Confidence</th><th>Evidence (source)</th></tr></thead><tbody><tr><td class="key"><strong>Actively populated CRM fields</strong><br><span class="muted">Mean fill rate of the audit’s key fields on contacts, companies, deals and tickets (80%), plus the share of custom properties that hold any value (20%). Deal fill rates cover open deals and deals closed won or lost in the last 12 months, weighted by stage when pipeline probabilities are known.</span></td><td class="num">71<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:71.0%"></div></div></td><td class="">high</td><td class=""><ul class="plain"><li>Mean fill rate across 8 key fields: 76%. <code style="white-space:nowrap">audit:dataQuality.fillRates</code></li><li>Lowest: tickets hubspot_owner_id 30%; deals closedate 50%; deals amount 55%. <code style="white-space:nowrap">audit:dataQuality.fillRates</code></li><li>5 of 10 custom properties hold a value on at least one record (50%). <code style="white-space:nowrap">audit:dataQuality.customProperties</code></li><li>Related findings: DQ-001, DQ-002. <code style="white-space:nowrap">DQ-001</code></li></ul><p class="muted" style="margin:4px 0 0">Limits: Key fields are the audit’s list, not HubSpot’s; HubSpot does not publish which fields its score reads. Deal fill rates cover open deals and deals closed won or lost in the last 12 months, weighted by stage when pipeline probabilities are known. Deal activity is open deals only.</p></td></tr>
+<tr><td class="key"><strong>Logged activity</strong><br><span class="muted">Share of contacts, companies and open deals with a logged activity (Last activity date) in the last 90 days (70%) and ever (30%). Contacts and companies use a lifecycle-stage weighted recent rate when scored stages cover at least 80% of eligible records (total minus Other and blank). Otherwise the flat recent rate is used. Deal activity is open deals only. Targets are this audit&#39;s expectations, not a HubSpot setting.</span></td><td class="num">51<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:51.0%"></div></div></td><td class="">medium</td><td class=""><ul class="plain"><li>contacts: 11500 of 18400 (63%) have a logged activity; 5200 (28%) in the last 90 days. <code style="white-space:nowrap">audit:dataQuality.activity</code></li><li>companies: 1900 of 2650 (72%) have a logged activity; 1100 (42%) in the last 90 days. <code style="white-space:nowrap">audit:dataQuality.activity</code></li><li>deals: 540 of 610 (89%) have a logged activity; 330 (54%) in the last 90 days. <code style="white-space:nowrap">audit:dataQuality.activity</code></li></ul><p class="muted" style="margin:4px 0 0">Limits: Uses &quot;Last activity date&quot; (notes_last_updated); activities logged only on tickets or custom objects are not counted. Email/calendar sync status per user is not readable via the API. Stage targets are this audit&#39;s expectations, not a HubSpot setting. A renamed stage is scored by its internal value.</p></td></tr>
+<tr><td class="key"><strong>Connected integrations</strong><br><span class="muted">Points for each kind of evidence: integration installs in the security log (25, or 35 for 5+), integrations identified by their property groups (20, +5 per extra app up to 30), private-app/API use (10), workflow actions from apps, webhooks or custom code (5). Capped at 80 because the API cannot list connected apps.</span></td><td class="num">25<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:25.0%"></div></div></td><td class="">low</td><td class=""><ul class="plain"><li>2 integration install and 0 uninstall events in the last 90 days. <code style="white-space:nowrap">audit:security.integrationEvents</code></li><li>Related findings: INT-004. <code style="white-space:nowrap">INT-004</code></li></ul><p class="muted" style="margin:4px 0 0">Limits: HubSpot’s API returns install/uninstall events but not the list of connected apps, so app names come only from property groups; install events also count re-installs (including this audit app). Inbox, calendar and Slack connections are not visible to the audit.</p></td></tr>
+<tr><td class="key"><strong>Configured team settings</strong><br><span class="muted">Equal parts: teams exist; active owners on a team; users with a role/permission set; super admins ≤25% of users; no active owners tied to deactivated users.</span></td><td class="num">83<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:83.0%"></div></div></td><td class="">medium</td><td class=""><ul class="plain"><li>2 teams configured. <code style="white-space:nowrap">audit:usersAndTeams.users</code></li><li>3 of 8 active owners have no team. <code style="white-space:nowrap">audit:owners</code></li><li>0 active owners belong to deactivated users. <code style="white-space:nowrap">audit:owners</code></li><li>4 of 14 users have no role (permission set); 0 roles defined. <code style="white-space:nowrap">audit:usersAndTeams.users</code></li><li>5 of 14 users are super admins (36%). <code style="white-space:nowrap">audit:usersAndTeams.users</code></li><li>Related findings: GOV-003, GOV-002. <code style="white-space:nowrap">GOV-003</code></li></ul><p class="muted" style="margin:4px 0 0">Limits: Per-user Context Home settings (user profile, email personality) are not readable via the API.</p></td></tr></tbody></table></div>
+<p class="note">Weighted mean of the four inputs HubSpot names for high-quality context (equal weights). Bands: 0-39 low, 40-69 developing, 70-100 strong. HubSpot has no public API for Context Home or its score (developer changelog checked 2026-10-02).</p>
+<p class="note">Sources: <a href="https://www.hubspot.com/products/artificial-intelligence/context-home">HubSpot: Context Home product page</a> · <a href="https://www.hubspot.com/company-news/fall-26-spotlight">HubSpot Fall 2026 Spotlight (Context Home completeness score)</a> · <a href="https://knowledge.hubspot.com/ai/manage-breeze-context">HubSpot KB: Manage your Breeze context (updated Sep 16, 2026)</a> · <a href="https://developers.hubspot.com/changelog">HubSpot developer changelog (no Context Home API as of 2026-10-02)</a></p>
+</div></div></section>
+<section class="band " id="s-trends"><div class="inner ledger">
+<div class="rail"><span class="label section-label">06 / Since the last audit</span><div class="rule"></div></div>
+<div class="content"><div class="keep section-head"><h2>Since the last audit</h2><p class="lede">First audit for this portal. No earlier report to compare.</p></div>
+
+</div></div></section>
+<section class="band " id="s-scorecard"><div class="inner ledger">
+<div class="rail"><span class="label section-label">07 / Scorecard</span><div class="rule"></div></div>
+<div class="content"><div class="keep section-head"><h2>Scorecard</h2><p class="note">Appendix A. Counts and module detail. The form, workflow, and owner registers are CSV files next to this report.</p></div>
+<div class="score-hero"><div><div class="score-number">84<small> / 100</small></div><span class="label score-grade">Grade · B</span></div><p class="lede">Overall configuration score across 5 assessed categories, 24 rules evaluated. Lowest: <strong>Governance and security</strong> (60).</p></div><table class="ledger-table "><thead><tr><th>Category</th><th class="num">Score</th><th></th><th class="num">Critical</th><th class="num">High</th><th class="num">Medium</th><th class="num">Low</th></tr></thead><tbody><tr><td class="key">Data model</td><td class="num">90<span class="muted"> / 100</span></td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:90.0%"></div></div></td><td class="num"><span class="dash">·</span></td><td class="num"><span class="dash">·</span></td><td class="num">1</td><td class="num"><span class="dash">·</span></td></tr>
+<tr><td class="key">Data quality</td><td class="num">88<span class="muted"> / 100</span></td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:88.0%"></div></div></td><td class="num"><span class="dash">·</span></td><td class="num"><span class="dash">·</span></td><td class="num"><span class="dash">·</span></td><td class="num">3</td></tr>
+<tr class="outlier"><td class="key">Governance and security</td><td class="num">60<span class="muted"> / 100</span></td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill outlier" style="width:60.0%"></div></div></td><td class="num"><span class="dash">·</span></td><td class="num">1</td><td class="num">2</td><td class="num"><span class="dash">·</span></td></tr>
+<tr><td class="key">Automation</td><td class="num">88<span class="muted"> / 100</span></td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:88.0%"></div></div></td><td class="num"><span class="dash">·</span></td><td class="num"><span class="dash">·</span></td><td class="num"><span class="dash">·</span></td><td class="num">3</td></tr>
+<tr><td class="key">Integrations</td><td class="num">100<span class="muted"> / 100</span></td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:100.0%"></div></div></td><td class="num"><span class="dash">·</span></td><td class="num"><span class="dash">·</span></td><td class="num"><span class="dash">·</span></td><td class="num"><span class="dash">·</span></td></tr>
+<tr><td class="key">Limits</td><td class="num"><span class="status">not assessed</span></td><td class="barcell"></td><td class="num"><span class="dash">·</span></td><td class="num"><span class="dash">·</span></td><td class="num"><span class="dash">·</span></td><td class="num"><span class="dash">·</span></td></tr></tbody></table>
+</div></div></section>
+<section class="band " id="s-account"><div class="inner ledger">
+<div class="rail"><span class="label section-label">08 / Account</span><div class="rule"></div><div class="rail-notes"><span class="label">Status · ok · 0.0 s</span></div></div>
+<div class="content"><div class="keep section-head"><h2>Account</h2><div class="spectable"><div class="spec"><span class="label spec-label">Account type</span><span class="spec-value">Standard</span></div><div class="spec"><span class="label spec-label">Data hosting</span><span class="spec-value">—</span></div><div class="spec"><span class="label spec-label">Currency</span><span class="spec-value">—</span></div><div class="spec"><span class="label spec-label">Time zone</span><span class="spec-value">US/Eastern</span></div></div></div>
+
+
+</div></div></section>
+<section class="band " id="s-recordCounts"><div class="inner ledger">
+<div class="rail"><span class="label section-label">09 / Record counts</span><div class="rule"></div><div class="rail-notes"><span class="label">Status · ok · 0.0 s</span></div></div>
+<div class="content"><div class="keep section-head"><h2>Record counts</h2><div class="spectable"><div class="spec"><span class="label spec-label">Records counted</span><span class="spec-value">22,902</span></div><div class="spec"><span class="label spec-label">Object types</span><span class="spec-value">5</span></div><div class="spec"><span class="label spec-label">Largest object</span><span class="spec-value">Contacts</span><span class="spec-sub">18,400 records · 80% of total</span></div></div></div>
+
+<table class="ledger-table "><thead><tr><th>Object</th><th class="num">Records</th><th class="num">Share</th><th></th></tr></thead><tbody><tr><td class="key">Contacts</td><td class="num">18,400</td><td class="num">80%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:100.0%"></div></div></td></tr>
+<tr><td class="key">Companies</td><td class="num">2,650</td><td class="num">12%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:14.4%"></div></div></td></tr>
+<tr><td class="key">Deals</td><td class="num">610</td><td class="num">3%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:3.3%"></div></div></td></tr>
+<tr><td class="key">Tickets</td><td class="num">1,240</td><td class="num">5%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:6.7%"></div></div></td></tr>
+<tr><td class="key">Widgets</td><td class="num">2</td><td class="num">0%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:0.0%"></div></div></td></tr></tbody></table>
+
+</div></div></section>
+<section class="band " id="s-properties"><div class="inner ledger">
+<div class="rail"><span class="label section-label">10 / Properties</span><div class="rule"></div><div class="rail-notes"><span class="label">Status · ok · 0.0 s</span></div></div>
+<div class="content"><div class="keep section-head"><h2>Properties</h2><div class="spectable"><div class="spec"><span class="label spec-label">Properties</span><span class="spec-value">0</span><span class="spec-sub">1 objects</span></div><div class="spec"><span class="label spec-label">Custom</span><span class="spec-value">8</span><span class="spec-sub">— of all properties</span></div><div class="spec"><span class="label spec-label">Custom, no description</span><span class="spec-value">4</span><span class="spec-sub">50% of custom</span></div><div class="spec"><span class="label spec-label">Duplicate custom labels</span><span class="spec-value">0</span></div></div></div>
+
+<table class="ledger-table compact"><thead><tr><th>Object</th><th class="num">Total</th><th class="num">HubSpot</th><th class="num">Custom</th><th class="num">No description</th><th class="num">Hidden</th><th class="num">Calculated</th><th>Dup. labels</th></tr></thead><tbody><tr><td class="key">Contacts</td><td class="num">—</td><td class="num">—</td><td class="num">8</td><td class="num">4</td><td class="num">—</td><td class="num">—</td><td class=""><span class="dash">—</span></td></tr></tbody></table>
+
+</div></div></section>
+<section class="band " id="s-dataQuality"><div class="inner ledger">
+<div class="rail"><span class="label section-label">11 / Data quality</span><div class="rule"></div><div class="rail-notes"><span class="label">Status · ok · 0.0 s</span></div></div>
+<div class="content"><div class="keep section-head"><h2>Data quality</h2><div class="spectable"><div class="spec"><span class="label spec-label">Key fields checked</span><span class="spec-value">8</span><span class="spec-sub">3 objects</span></div><div class="spec"><span class="label spec-label">Below target</span><span class="spec-value">4</span><span class="spec-sub">50% of fields</span></div><div class="spec"><span class="label spec-label">Unused custom properties</span><span class="spec-value">5</span><span class="spec-sub">50% of 10 custom</span></div><div class="spec"><span class="label spec-label">Search calls</span><span class="spec-value">10<small> / —</small></span><span class="spec-sub">No checks skipped</span></div></div></div>
+
+<div class="keep"><div class="subhead"><h3>Custom properties</h3><span class="label">10</span></div>
+<table class="ledger-table compact"><thead><tr><th>Object</th><th class="num">Custom</th><th class="num">Empty</th><th class="num">No description</th></tr></thead><tbody><tr><td class="key">Contacts</td><td class="num">10</td><td class="num">5</td><td class="num">0</td></tr></tbody></table></div>
+<div class="keep"><div class="subhead"><h3>Lowest key-field fill rates</h3><span class="label">8</span></div>
+<table class="ledger-table compact"><thead><tr><th>Object</th><th>Field</th><th class="num">Fill rate</th><th></th></tr></thead><tbody><tr><td class="key">Tickets</td><td class="">hubspot_owner_id</td><td class="num">30%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill outlier" style="width:30.0%"></div></div></td></tr>
+<tr><td class="key">Deals</td><td class="">closedate</td><td class="num">50%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill outlier" style="width:50.0%"></div></div></td></tr>
+<tr><td class="key">Deals</td><td class="">amount</td><td class="num">55%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill outlier" style="width:55.0%"></div></div></td></tr>
+<tr><td class="key">Deals</td><td class="">hubspot_owner_id</td><td class="num">75%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill outlier" style="width:75.0%"></div></div></td></tr>
+<tr><td class="key">Contacts</td><td class="">email</td><td class="num">98%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:98.0%"></div></div></td></tr>
+<tr><td class="key">Contacts</td><td class="">hubspot_owner_id</td><td class="num">100%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:100.0%"></div></div></td></tr>
+<tr><td class="key">Contacts</td><td class="">lifecyclestage</td><td class="num">100%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:100.0%"></div></div></td></tr>
+<tr><td class="key">Tickets</td><td class="">hs_pipeline_stage</td><td class="num">100%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:100.0%"></div></div></td></tr></tbody></table></div>
+<p class="note">Scores use only the key fields. The full list, one row per property, is in properties.csv.</p>
+
+</div></div></section>
+<section class="band " id="s-people"><div class="inner ledger">
+<div class="rail"><span class="label section-label">12 / People and seats</span><div class="rule"></div><div class="rail-notes"><span class="label">t · ok · 0.0 s</span><span class="label">t · ok · 0.0 s</span></div></div>
+<div class="content"><div class="keep section-head"><h2>People and seats</h2><div class="spectable"><div class="spec"><span class="label spec-label">Users</span><span class="spec-value">14</span></div><div class="spec"><span class="label spec-label">Super admins</span><span class="spec-value">5</span><span class="spec-sub">36% of users. Allowed for 14 users: 2</span></div><div class="spec"><span class="label spec-label">Active owners</span><span class="spec-value">8</span><span class="spec-sub">1 archived</span></div><div class="spec"><span class="label spec-label">Teams · roles</span><span class="spec-value">2 <small>·</small> 0</span></div></div></div>
+
+<table class="ledger-table kv wide-key"><thead><tr><th>Measure</th><th class="num">Value</th></tr></thead><tbody><tr><td class="">Active owners without a team</td><td class="num">3</td></tr>
+<tr><td class="">Active owners linked to a deactivated user</td><td class="num">0</td></tr>
+<tr><td class="">Users without a team</td><td class="num">9</td></tr>
+<tr><td class="">Non-admin users without a role</td><td class="num">4</td></tr>
+<tr><td class="">Empty teams</td><td class="num">0</td></tr></tbody></table>
+<p class="note">9 owners are in owners.csv, next to this report. This section keeps the counts.</p>
+
+</div></div></section>
+<section class="band " id="s-customObjectSchemas"><div class="inner ledger">
+<div class="rail"><span class="label section-label">13 / Custom objects</span><div class="rule"></div><div class="rail-notes"><span class="label">Status · ok · 0.0 s</span></div></div>
+<div class="content"><div class="keep section-head"><h2>Custom objects</h2><div class="spectable"><div class="spec"><span class="label spec-label">Custom objects</span><span class="spec-value">1</span></div><div class="spec"><span class="label spec-label">Properties on custom objects</span><span class="spec-value">0</span></div><div class="spec"><span class="label spec-label">Association types</span><span class="spec-value">0</span></div></div></div>
+
+<table class="ledger-table compact"><thead><tr><th>Object</th><th>Type ID</th><th>Primary display</th><th>Required</th><th class="num">Properties</th><th class="num">Associations</th><th>Created</th></tr></thead><tbody><tr><td class="key">Widgets<br><code class="ident">widgets</code></td><td class=""><code class="ident">2-1</code></td><td class=""><span class="dash">—</span></td><td class=""><span class="dash">—</span></td><td class="num">—</td><td class="num">—</td><td class=""><span class="dash">—</span></td></tr></tbody></table>
+</div></div></section>
+<section class="band " id="s-workflows"><div class="inner ledger">
+<div class="rail"><span class="label section-label">14 / Workflows</span><div class="rule"></div><div class="rail-notes"><span class="label">Status · ok · 0.0 s</span></div></div>
+<div class="content"><div class="keep section-head"><h2>Workflows</h2><div class="spectable"><div class="spec"><span class="label spec-label">Workflows</span><span class="spec-value">24</span></div><div class="spec"><span class="label spec-label">On</span><span class="spec-value">17</span></div><div class="spec"><span class="label spec-label">Off</span><span class="spec-value">7</span></div><div class="spec"><span class="label spec-label">Webhook actions</span><span class="spec-value">0</span></div><div class="spec"><span class="label spec-label">Custom code actions</span><span class="spec-value">0</span></div></div></div>
+
+
+<p class="note">24 workflows are in workflows.csv, next to this report. See F-09 Workflows.</p>
+
+</div></div></section>
+<section class="band " id="s-lists"><div class="inner ledger">
+<div class="rail"><span class="label section-label">15 / Lists (segments)</span><div class="rule"></div><div class="rail-notes"><span class="label">Status · ok · 0.0 s</span></div></div>
+<div class="content"><div class="keep section-head"><h2>Lists (segments)</h2><div class="spectable"><div class="spec"><span class="label spec-label">Lists</span><span class="spec-value">4</span></div><div class="spec"><span class="label spec-label">Empty</span><span class="spec-value">1</span></div><div class="spec"><span class="label spec-label">Not referenced</span><span class="spec-value">2</span><span class="spec-sub">by workflows, emails or other assets</span></div><div class="spec"><span class="label spec-label">Stale (180+ days)</span><span class="spec-value">1</span><span class="spec-sub">1 also unreferenced</span></div></div></div>
+
+
+
+</div></div></section>
+<section class="band " id="s-forms"><div class="inner ledger">
+<div class="rail"><span class="label section-label">16 / Forms</span><div class="rule"></div><div class="rail-notes"><span class="label">Status · ok · 0.0 s</span></div></div>
+<div class="content"><div class="keep section-head"><h2>Forms</h2><div class="spectable"><div class="spec"><span class="label spec-label">Forms</span><span class="spec-value">1</span></div><div class="spec"><span class="label spec-label">Archived</span><span class="spec-value">—</span></div><div class="spec"><span class="label spec-label">Definition older than 365 days</span><span class="spec-value">0</span></div></div></div>
+
+<table class="ledger-table compact"><thead><tr><th>Form type</th><th class="num">Count</th><th class="num">Share</th><th></th></tr></thead><tbody><tr><td class="key">Hubspot</td><td class="num">1</td><td class="num">100%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:100.0%"></div></div></td></tr></tbody></table>
+<p class="note">A captured form’s updated date is the form definition date. Submission counts were not assessed, so an older definition date does not show whether the form still receives submissions. See Method. See F-04 Forms and lead capture. The form register is in forms.csv, next to this report.</p>
+
+</div></div></section>
+<section class="band " id="s-marketingEmails"><div class="inner ledger">
+<div class="rail"><span class="label section-label">17 / Marketing emails</span><div class="rule"></div><div class="rail-notes"><span class="label">Status · ok · 0.0 s</span></div></div>
+<div class="content"><div class="keep section-head"><h2>Marketing emails</h2><div class="spectable"><div class="spec"><span class="label spec-label">Emails</span><span class="spec-value">1</span></div><div class="spec"><span class="label spec-label">Published</span><span class="spec-value">1</span></div><div class="spec"><span class="label spec-label">Drafts</span><span class="spec-value">0</span></div><div class="spec"><span class="label spec-label">Transactional</span><span class="spec-value">—</span></div><div class="spec"><span class="label spec-label">A/B tests</span><span class="spec-value">—</span></div></div></div>
+
+<div class="dist-grid"><div><table class="ledger-table compact"><thead><tr><th>Type</th><th class="num">Count</th><th class="num">Share</th><th></th></tr></thead><tbody><tr><td class="key">Batch email</td><td class="num">1</td><td class="num">100%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:100.0%"></div></div></td></tr></tbody></table></div></div>
+
+<p class="note"></p>
+</div></div></section>
+<section class="band " id="s-security"><div class="inner ledger">
+<div class="rail"><span class="label section-label">18 / Security and account activity</span><div class="rule"></div><div class="rail-notes"><span class="label">Status · ok · 0.0 s</span></div></div>
+<div class="content"><div class="keep section-head"><h2>Security and account activity</h2><p class="lede">Activity over the last 90 days. Counts only: no IP addresses or user details are shown.</p>
+<div class="spectable"><div class="spec"><span class="label spec-label">Logins</span><span class="spec-value">940</span><span class="spec-sub">11 users</span></div><div class="spec"><span class="label spec-label">Failed logins</span><span class="spec-value">35</span><span class="spec-sub">4% of attempts</span></div><div class="spec"><span class="label spec-label">Security events</span><span class="spec-value">5</span></div><div class="spec"><span class="label spec-label">Integration installs</span><span class="spec-value">2</span><span class="spec-sub">0 uninstalls</span></div><div class="spec"><span class="label spec-label">Critical actions</span><span class="spec-value">—</span></div></div></div>
+
+
+<div class="dist-grid"><div><table class="ledger-table compact"><thead><tr><th>Failed logins by country</th><th class="num">Count</th><th class="num">Share</th><th></th></tr></thead><tbody><tr><td class="key">US</td><td class="num">28</td><td class="num">80%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:100.0%"></div></div></td></tr>
+<tr><td class="key">RO</td><td class="num">7</td><td class="num">20%</td><td class="barcell"><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:25.0%"></div></div></td></tr></tbody></table></div></div>
+<div class="subhead"><h3>Security activity by type</h3><span class="label">0 types</span></div>
+
+
+
+
+</div></div></section>
+<section class="band " id="s-user-survey"><div class="inner ledger">
+<div class="rail"><span class="label section-label">19 / What users would skip</span><div class="rule"></div></div>
+<div class="content"><div class="keep section-head"><h2>What users would skip</h2><p class="lede">3 anonymous answers. No names and no emails are stored. This section is not part of the score.</p>
+</div>
+<p><a href="https://audit.example/audit/survey?t=sample">Survey link for HubSpot users</a> <span class="muted">Anonymous. No name and no email. This page never changes anything in your portal.</span></p>
+<div class="subhead"><h3>What they would skip</h3></div>
+<ul class="plain"><li>Updating deal stages by hand</li><li>Rebuilding the same list every Monday</li></ul>
+<div class="subhead"><h3>Where the time goes</h3></div><ul class="plain"><li>Deals and pipeline updates: 1</li><li>Lists and segments: 1</li><li>Reports and dashboards: 1</li></ul>
+<div class="subhead"><h3>How often messy data slows them down</h3></div><ul class="plain"><li>Weekly: 2</li><li>Monthly: 1</li></ul>
+<div class="subhead"><h3>Want it taken off their plate</h3></div><ul class="plain"><li>N/A / not sure: 1</li><li>Some of it: 1</li><li>Yes: 1</li></ul>
+</div></div></section>
+<section class="band " id="s-best-practices"><div class="inner ledger">
+<div class="rail"><span class="label section-label">20 / Best practices</span><div class="rule"></div></div>
+<div class="content"><div class="keep section-head"><h2>Best practices</h2><p class="lede">37 HubSpot best practices checked against this portal. The failing and partial ones are on their issue cards.</p><div class="spectable"><div class="spec"><span class="label spec-label">Pass</span><span class="spec-value">8</span></div><div class="spec"><span class="label spec-label">Partial</span><span class="spec-value">6</span></div><div class="spec"><span class="label spec-label">Fail</span><span class="spec-value">8</span></div><div class="spec"><span class="label spec-label">Not applicable / not assessed</span><span class="spec-value">1 / 14</span></div></div></div>
+
+<table class="ledger-table compact"><thead><tr><th>Practice</th><th>Status</th><th>Card</th></tr></thead><tbody><tr><td class=""><strong>Lists (segments) are maintained</strong> <span class="ref-id">BP-AUTO-03</span></td><td class=""><span class="status bad">fail</span></td><td class=""><a href="#card-F-10">F-10</a></td></tr>
+<tr><td class=""><strong>Custom objects hold real data</strong> <span class="ref-id">BP-DM-04</span></td><td class=""><span class="status bad">fail</span></td><td class=""><a href="#card-F-05">F-05</a></td></tr>
+<tr><td class=""><strong>Every record has an owner</strong> <span class="ref-id">BP-DQ-02</span></td><td class=""><span class="status bad">fail</span></td><td class=""><a href="#card-F-03">F-03</a></td></tr>
+<tr><td class=""><strong>Unused custom properties are archived</strong> <span class="ref-id">BP-DQ-05</span></td><td class=""><span class="status bad">fail</span></td><td class=""><a href="#card-F-05">F-05</a></td></tr>
+<tr><td class=""><strong>Super admins within 2 or 10% of users</strong> <span class="ref-id">BP-GOV-01</span></td><td class=""><span class="status bad">fail</span></td><td class=""><a href="#card-F-08">F-08</a></td></tr>
+<tr><td class=""><strong>Non-admin users get access through permission sets</strong> <span class="ref-id">BP-GOV-02</span></td><td class=""><span class="status bad">fail</span></td><td class=""><a href="#card-F-08">F-08</a></td></tr>
+<tr><td class=""><strong>Idle users are removed and seats reclaimed</strong> <span class="ref-id">BP-GOV-05</span></td><td class=""><span class="status bad">fail</span></td><td class=""><a href="#card-F-08">F-08</a></td></tr>
+<tr><td class=""><strong>Service tickets are owned and moved through a pipeline</strong> <span class="ref-id">BP-SP-04</span></td><td class=""><span class="status bad">fail</span></td><td class=""><a href="#card-F-03">F-03</a></td></tr>
+<tr><td class=""><strong>Workflows that are off are cleaned up</strong> <span class="ref-id">BP-AUTO-01</span></td><td class=""><span class="status bad">partial</span></td><td class=""><a href="#card-F-09">F-09</a></td></tr>
+<tr><td class=""><strong>Every custom property has a description</strong> <span class="ref-id">BP-DM-01</span></td><td class=""><span class="status bad">partial</span></td><td class=""><a href="#card-F-05">F-05</a></td></tr>
+<tr><td class=""><strong>Custom properties live in named custom groups</strong> <span class="ref-id">BP-DM-02</span></td><td class=""><span class="status bad">partial</span></td><td class=""><a href="#card-F-05">F-05</a></td></tr>
+<tr><td class=""><strong>Deals carry amount, close date, company and contact</strong> <span class="ref-id">BP-DQ-03</span></td><td class=""><span class="status bad">partial</span></td><td class=""><a href="#card-F-03">F-03</a></td></tr>
+<tr><td class=""><strong>Teams mirror the organisation</strong> <span class="ref-id">BP-GOV-03</span></td><td class=""><span class="status bad">partial</span></td><td class=""><a href="#card-F-16">F-16</a></td></tr>
+<tr><td class=""><strong>Connected apps are reviewed</strong> <span class="ref-id">BP-GOV-07</span></td><td class=""><span class="status bad">partial</span></td><td class=""><a href="#card-F-07">F-07</a></td></tr>
+<tr><td class=""><strong>No duplicate property labels</strong> <span class="ref-id">BP-DM-03</span></td><td class=""><span class="status">pass</span></td><td class=""><a href="#card-F-05">F-05</a></td></tr>
+<tr><td class=""><strong>Contacts have email, name and lifecycle stage</strong> <span class="ref-id">BP-DQ-01</span></td><td class=""><span class="status">pass</span></td><td class=""><a href="#card-F-03">F-03</a></td></tr>
+<tr><td class=""><strong>Login and security activity is reviewed</strong> <span class="ref-id">BP-GOV-04</span></td><td class=""><span class="status">pass</span></td><td class=""><a href="#card-F-08">F-08</a></td></tr>
+<tr><td class=""><strong>Records of deactivated users are reassigned</strong> <span class="ref-id">BP-GOV-06</span></td><td class=""><span class="status">pass</span></td><td class=""><a href="#card-F-08">F-08</a></td></tr>
+<tr><td class=""><strong>New integrations use service keys or project apps, not legacy keys</strong> <span class="ref-id">BP-INT-04</span></td><td class=""><span class="status">pass</span></td><td class=""><a href="#card-F-07">F-07</a></td></tr>
+<tr><td class=""><strong>Lead capture uses HubSpot forms that are maintained</strong> <span class="ref-id">BP-MA-01</span></td><td class=""><span class="status">pass</span></td><td class=""><a href="#card-F-04">F-04</a></td></tr>
+<tr><td class=""><strong>Marketing emails nurture contacts</strong> <span class="ref-id">BP-MA-02</span></td><td class=""><span class="status">pass</span></td><td class=""><a href="#card-F-11">F-11</a></td></tr>
+<tr><td class=""><strong>Lifecycle stage is set on every contact</strong> <span class="ref-id">BP-MA-03</span></td><td class=""><span class="status">pass</span></td><td class=""><a href="#card-F-03">F-03</a></td></tr>
+<tr><td class=""><strong>Sensitive data is marked and protected</strong> <span class="ref-id">BP-GOV-08</span></td><td class=""><span class="status">not applicable</span></td><td class="">—</td></tr>
+<tr><td class=""><strong>No empty or unfinished workflows</strong> <span class="ref-id">BP-AUTO-02</span></td><td class=""><span class="status bad">not assessed</span></td><td class=""><a href="#card-F-09">F-09</a></td></tr>
+<tr><td class=""><strong>Ownership is assigned automatically</strong> <span class="ref-id">BP-AUTO-04</span></td><td class=""><span class="status bad">not assessed</span></td><td class=""><a href="#card-F-03">F-03</a></td></tr>
+<tr><td class=""><strong>Association labels describe key relationships</strong> <span class="ref-id">BP-DM-05</span></td><td class=""><span class="status bad">not assessed</span></td><td class="">—</td></tr>
+<tr><td class=""><strong>Companies have a domain and industry</strong> <span class="ref-id">BP-DQ-04</span></td><td class=""><span class="status bad">not assessed</span></td><td class=""><a href="#card-F-03">F-03</a></td></tr>
+<tr><td class=""><strong>Validation rules guard key properties</strong> <span class="ref-id">BP-DQ-06</span></td><td class=""><span class="status bad">not assessed</span></td><td class=""><a href="#card-F-06">F-06</a></td></tr>
+<tr><td class=""><strong>No legacy private apps in use</strong> <span class="ref-id">BP-INT-01</span></td><td class=""><span class="status bad">not assessed</span></td><td class=""><a href="#card-F-07">F-07</a></td></tr>
+<tr><td class=""><strong>Custom code uses date-versioned APIs and current credentials</strong> <span class="ref-id">BP-INT-02</span></td><td class=""><span class="status bad">not assessed</span></td><td class=""><a href="#card-F-09">F-09</a></td></tr>
+<tr><td class=""><strong>Workflow webhook receivers are known and verified</strong> <span class="ref-id">BP-INT-03</span></td><td class=""><span class="status bad">not assessed</span></td><td class=""><a href="#card-F-09">F-09</a></td></tr>
+<tr><td class=""><strong>Integrations checked against the 2026-27 API retirements</strong> <span class="ref-id">BP-INT-05</span></td><td class=""><span class="status bad">not assessed</span></td><td class=""><a href="#card-F-07">F-07</a></td></tr>
+<tr><td class=""><strong>Headroom on record and property limits</strong> <span class="ref-id">BP-LIM-01</span></td><td class=""><span class="status bad">not assessed</span></td><td class=""><a href="#card-F-08">F-08</a></td></tr>
+<tr><td class=""><strong>Headroom on pipelines, custom objects and association labels</strong> <span class="ref-id">BP-LIM-02</span></td><td class=""><span class="status bad">not assessed</span></td><td class=""><a href="#card-F-08">F-08</a></td></tr>
+<tr><td class=""><strong>Pipeline stages reflect the real process</strong> <span class="ref-id">BP-SP-01</span></td><td class=""><span class="status bad">not assessed</span></td><td class=""><a href="#card-F-03">F-03</a></td></tr>
+<tr><td class=""><strong>Pipelines have closed stages and a manageable number of stages</strong> <span class="ref-id">BP-SP-02</span></td><td class=""><span class="status bad">not assessed</span></td><td class=""><a href="#card-F-03">F-03</a></td></tr>
+<tr><td class=""><strong>Pipeline count fits deal volume</strong> <span class="ref-id">BP-SP-03</span></td><td class=""><span class="status bad">not assessed</span></td><td class="">—</td></tr></tbody></table>
+</div></div></section>
+<section class="band " id="s-findings-index"><div class="inner ledger">
+<div class="rail"><span class="label section-label">21 / Findings index</span><div class="rule"></div></div>
+<div class="content"><div class="keep section-head"><h2>Findings index</h2><p class="note">Appendix C. Each id points at the one card where it is explained.</p></div>
+<table class="ledger-table compact"><thead><tr><th>Id</th><th>Card</th></tr></thead><tbody><tr><td class=""><span class="ref-id">DQ-001</span></td><td class="">F-03 Owners and key fields</td></tr>
+<tr><td class=""><span class="ref-id">BP-DQ-02</span></td><td class="">F-03 Owners and key fields</td></tr>
+<tr><td class=""><span class="ref-id">BP-DQ-03</span></td><td class="">F-03 Owners and key fields</td></tr>
+<tr><td class=""><span class="ref-id">BP-SP-04</span></td><td class="">F-03 Owners and key fields</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-02</span></td><td class="">F-03 Owners and key fields</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-04</span></td><td class="">F-03 Owners and key fields</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-11</span></td><td class="">F-03 Owners and key fields</td></tr>
+<tr><td class=""><span class="ref-id">DM-001</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">DM-003</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">DQ-002</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">DM-006</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">GAP-02</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">GAP-03</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">BP-DM-01</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">BP-DM-02</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">BP-DM-04</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">BP-DQ-05</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-06</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-07</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-13</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-14</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">Q-01</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">Q-02</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">Q-03</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">Q-04</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">Q-05</span></td><td class="">F-05 Custom properties</td></tr>
+<tr><td class=""><span class="ref-id">INT-004</span></td><td class="">F-07 Legacy apps and keys</td></tr>
+<tr><td class=""><span class="ref-id">BP-GOV-07</span></td><td class="">F-07 Legacy apps and keys</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-09</span></td><td class="">F-07 Legacy apps and keys</td></tr>
+<tr><td class=""><span class="ref-id">GOV-003</span></td><td class="">F-08 Logins and access</td></tr>
+<tr><td class=""><span class="ref-id">GOV-002</span></td><td class="">F-08 Logins and access</td></tr>
+<tr><td class=""><span class="ref-id">GOV-005</span></td><td class="">F-08 Logins and access</td></tr>
+<tr><td class=""><span class="ref-id">GOV-006</span></td><td class="">F-08 Logins and access</td></tr>
+<tr><td class=""><span class="ref-id">GAP-04</span></td><td class="">F-08 Logins and access</td></tr>
+<tr><td class=""><span class="ref-id">BP-GOV-01</span></td><td class="">F-08 Logins and access</td></tr>
+<tr><td class=""><span class="ref-id">BP-GOV-02</span></td><td class="">F-08 Logins and access</td></tr>
+<tr><td class=""><span class="ref-id">BP-GOV-05</span></td><td class="">F-08 Logins and access</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-01</span></td><td class="">F-08 Logins and access</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-03</span></td><td class="">F-08 Logins and access</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-05</span></td><td class="">F-08 Logins and access</td></tr>
+<tr><td class=""><span class="ref-id">AUTO-001</span></td><td class="">F-09 Workflows</td></tr>
+<tr><td class=""><span class="ref-id">BP-AUTO-01</span></td><td class="">F-09 Workflows</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-10</span></td><td class="">F-09 Workflows</td></tr>
+<tr><td class=""><span class="ref-id">Q-06</span></td><td class="">F-09 Workflows</td></tr>
+<tr><td class=""><span class="ref-id">Q-07</span></td><td class="">F-09 Workflows</td></tr>
+<tr><td class=""><span class="ref-id">Q-08</span></td><td class="">F-09 Workflows</td></tr>
+<tr><td class=""><span class="ref-id">AUTO-003</span></td><td class="">F-10 Lists</td></tr>
+<tr><td class=""><span class="ref-id">AUTO-004</span></td><td class="">F-10 Lists</td></tr>
+<tr><td class=""><span class="ref-id">GAP-01</span></td><td class="">F-10 Lists</td></tr>
+<tr><td class=""><span class="ref-id">BP-AUTO-03</span></td><td class="">F-10 Lists</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-12</span></td><td class="">F-10 Lists</td></tr>
+<tr><td class=""><span class="ref-id">BP-GOV-03</span></td><td class="">F-16 Teams</td></tr>
+<tr><td class=""><span class="ref-id">PLAN-08</span></td><td class="">F-16 Teams</td></tr></tbody></table>
+</div></div></section>
+<section class="band " id="s-method"><div class="inner ledger">
+<div class="rail"><span class="label section-label">22 / Method</span><div class="rule"></div></div>
+<div class="content"><div class="keep section-head"><h2>Method</h2><p class="lede">This audit read the portal through the Portal Mend app installed in this HubSpot account. Nothing in the portal was changed: the app only sends read requests, and its HubSpot client blocks anything else.</p>
+</div>
+<div class="keep"><div class="subhead"><h3>What was checked</h3></div><p>Data model, data quality, people and seats, automation and marketing assets and security activity. Only configuration and aggregate counts are kept: no contact details, email addresses or IP addresses are stored in this report.</p>
+<div class="subhead"><h3>Time windows</h3></div><ul class="plain"><li>Configuration and counts as of October 1, 2026 at 9:00 AM EDT.</li><li>Logins and security activity: the last 90 days.</li><li>Logged activity on records: the last 90 days.</li><li>Stale lists: not updated in 180 days. Form definition dates older than 365 days (submission counts were not assessed). Draft marketing emails: not edited in 180 days.</li></ul>
+<div class="subhead"><h3>How the scores are calculated</h3></div><p>Each category starts at 100 and loses points for every finding in it: 40 for critical, 20 for high, 10 for medium, 4 for low, 0 for information. The overall score is the weighted average of the categories that could be assessed (Data model ×1, Data quality ×1.25, Governance and security ×1.25, Automation ×1, Integrations ×1, Limits ×0.75). Any critical finding caps the overall score at 59. Reaching a pipeline limit is rated medium at most: it stops you adding another pipeline but doesn't break anything already set up, so it doesn't trigger the cap. Grades: A from 90, B from 80, C from 70, D from 60, F below 60 (so a capped score is F). Data quality scores use key fields only. Every property that was checked is listed in properties.csv.</p>
+<div class="subhead"><h3>Form submissions</h3></div><p>Form submission counts for captured (non-HubSpot) forms are not assessed. The forms API returns the form name, type, and dates, not a submission total (https://developers.hubspot.com/docs/api-reference/2026-09-beta/marketing/forms/get-form). The submissions endpoint returns each submission&#39;s fields, which this audit does not read (https://developers.hubspot.com/docs/api-reference/legacy/marketing/forms/v1/get-form-integrations-v1-submissions-forms-form_guid). An older analytics report can return a submissions total (https://developers.hubspot.com/docs/api-reference/legacy/reporting/reports/get-analytics-v2-reports-object_type-time_period), but it is not the forms permission, and the published schema does not say the rows are captured forms.</p>
+<div class="subhead"><h3>Run details</h3></div>
+<table class="ledger-table kv"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td class="">Generated</td><td class="">October 1, 2026 at 9:00 AM EDT</td></tr>
+<tr><td class="">HubSpot API version</td><td class="">2026-09 (platform 2026.09)</td></tr>
+<tr><td class="">HubSpot requests</td><td class="">0 read requests</td></tr>
+<tr><td class="">CRM searches</td><td class="">0 of 250 allowed</td></tr>
+<tr><td class="">Permissions granted</td><td class="">0</td></tr></tbody></table></div>
+
+<div class="subhead"><h3>Not assessed</h3></div><ul class="gaps"><li><span class="label">01</span><span><strong>Left out of your score, not assessed:</strong> Default or template deal stage names (couldn&#39;t be checked this time) <span class="ref-id">DM-004</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Pipelines without a closed stage or with many stages (couldn&#39;t be checked this time) <span class="ref-id">DM-005</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Users past their inactivity threshold (couldn&#39;t be checked this time) <span class="ref-id">GOV-009</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Workflows with no actions (couldn&#39;t be checked this time) <span class="ref-id">AUTO-002</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Legacy private apps are making API calls (couldn&#39;t be checked this time) <span class="ref-id">INT-001</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Workflow custom code actions (couldn&#39;t be checked this time) <span class="ref-id">INT-002</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Workflow webhook actions (couldn&#39;t be checked this time) <span class="ref-id">INT-003</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Approaching account limits (couldn&#39;t be checked this time) <span class="ref-id">LIM-001</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Companies with no associated contact (couldn&#39;t be checked this time) <span class="ref-id">DQ-004</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Overdue or unowned tasks (couldn&#39;t be checked this time) <span class="ref-id">DQ-005</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Key properties without a validation rule (couldn&#39;t be checked this time) <span class="ref-id">DQ-006</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Open deals with no recent activity (couldn&#39;t be checked this time) <span class="ref-id">DQ-007</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Open deals missing a contact or company (couldn&#39;t be checked this time) <span class="ref-id">DQ-008</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Contacts or companies with no logged activity (couldn&#39;t be checked this time) <span class="ref-id">DQ-009</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Duplicate contacts or companies (couldn&#39;t be checked this time) <span class="ref-id">DQ-010</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Name, phone, or country formatting (couldn&#39;t be checked this time) <span class="ref-id">DQ-011</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Open deals with a past-due close date (couldn&#39;t be checked this time) <span class="ref-id">DQ-012</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Deal pipeline still using template stage names (couldn&#39;t be checked this time) <span class="ref-id">DM-007</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Pipeline definition changes in the last 90 days (couldn&#39;t be checked this time) <span class="ref-id">DM-008</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Commerce objects in use (couldn&#39;t be checked this time) <span class="ref-id">DM-009</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Deal pipelines without stage rules (couldn&#39;t be checked this time) <span class="ref-id">DM-010</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> HubSpot forms with no lifecycle stage or nobody notified (couldn&#39;t be checked this time) <span class="ref-id">AUTO-007</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> HubSpot forms with the legal option set to none (couldn&#39;t be checked this time) <span class="ref-id">AUTO-008</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> HubSpot forms create a contact for a new email (couldn&#39;t be checked this time) <span class="ref-id">AUTO-009</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Private-app API usage near the daily limit (couldn&#39;t be checked this time) <span class="ref-id">LIM-002</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Connected domain DNS, HTTPS, or email (couldn&#39;t be checked this time) <span class="ref-id">LIM-003</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> Hub feature readable with no matching seat (couldn&#39;t be checked this time) <span class="ref-id">GOV-010</span>. <span class="muted">What unlocks it: Nothing to do. It is retried on the next audit.</span> <span class="muted">These checks do not count for or against your score.</span></span></li></ul>
+</div></div></section>
+</main>
+<footer class="colophon screen-only"><div class="inner"><span class="label">Portal Mend · Northwind Advisory (sample data) · Portal 1000001 · October 1, 2026</span><span class="label">Prepared by Portal Mend · thejonmartin.com</span></div></footer>
+</body>
+</html>
