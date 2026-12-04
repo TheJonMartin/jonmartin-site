@@ -31,7 +31,7 @@ const sectionLinks = [
 ];
 ---
 
-<Base title={title} description={description} schema={schema}>
+<Base title={title} description={description} schema={schema} noAnalytics>
 	<main id="main">
 		<div class="shell sectionbar">
 			<a class="label sectionname" href={SECTION}>TheJonMartin Tools</a>
@@ -67,7 +67,7 @@ const sectionLinks = [
 	.sectionnav a { font-family: 'Courier New', Cousine, monospace; font-size: 12px; color: var(--plum); text-decoration: none; border-bottom: 1px solid transparent; }
 	.sectionnav a:hover, .sectionnav a[aria-current='page'] { border-bottom-color: var(--mustard); }
 	.sectionnav a.install { color: var(--dark-mustard, var(--plum)); font-weight: 700; }
-	.titleblock { padding: 56px 0 32px; }
+	.shell.titleblock { padding-top: 56px; padding-bottom: 32px; }
 	h1 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.08; letter-spacing: -0.02em; max-width: 28ch; margin: 0; }
 	.cta { background: var(--mustard); padding: 56px 0; margin-top: 4rem; }
 	.ctarow { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; align-items: center; }

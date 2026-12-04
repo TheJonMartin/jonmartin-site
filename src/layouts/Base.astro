@@ -16,6 +16,9 @@ interface Props {
 	modifiedTime?: string;
 	/** False on the homepage — plum hero supplies the edge; header hairline would double it. */
 	navBordered?: boolean;
+	/** Leave out the GA tag. The TheJonMartin Tools section sets this: its privacy policy says
+	 *  the public pages use no analytics or tracking. */
+	noAnalytics?: boolean;
 }
 const {
 	title,
@@ -28,6 +31,7 @@ const {
 	publishedTime,
 	modifiedTime,
 	navBordered = true,
+	noAnalytics = false,
 } = Astro.props;
 
 import '../../shared/styles/field-and-ledger.css';
@@ -56,7 +60,7 @@ const headTitle = seoTitle ?? title;
 			siteName="Jon Martin"
 			schema={schema}
 			noindex={noindex}
-			analyticsId={GA_MAIN}
+			analyticsId={noAnalytics ? '' : GA_MAIN}
 			publishedTime={publishedTime}
 			modifiedTime={modifiedTime}
 			rss={{ title: 'Jon Martin — Writing', href: new URL('/rss.xml', Astro.site).href }}
