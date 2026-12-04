@@ -1,0 +1,11 @@
+---
+import ToolsLayout from '../../layouts/ToolsLayout.astro';
+import meta from '../../content/thejonmartin-tools/meta.json';
+import body from '../../content/thejonmartin-tools/index.html?raw';
+import { portalMendSchema } from '../../lib/schema';
+
+const m = meta.index;
+---
+<ToolsLayout title={m.title} description={m.description} h1={m.h1} path="/thejonmartin-tools" schema={portalMendSchema(m.description)}>
+	<Fragment set:html={body} />
+</ToolsLayout>
