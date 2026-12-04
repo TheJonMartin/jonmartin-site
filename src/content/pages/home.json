@@ -1,8 +1,8 @@
 {
-	"title": "Portal Mend — Free HubSpot Health Audit | Jon Martin",
-	"description": "Portal Mend scores your HubSpot portal and gives you a 30/60/90-day fix plan. One free audit per portal. Nothing changes in your portal unless you approve it.",
+	"title": "TheJonMartin Tools — Free HubSpot Health Audit | Jon Martin",
+	"description": "TheJonMartin Tools scores your HubSpot portal and gives you a 30/60/90-day fix plan. One free audit per portal. Nothing changes in your portal unless you approve it.",
 	"heroTitle": "Inherited a HubSpot portal you don't trust? Get a straight answer. Then clean it up.",
-	"subhead": "Portal Mend scans your portal, scores it, and writes a prioritized fix plan. It's an app, not a service. No calls, no consulting. Nothing changes in your portal unless you approve it. When you want cleanup applied, Fixer shows you a dry-run preview of every change first.",
+	"subhead": "TheJonMartin Tools scans your portal, scores it, and writes a prioritized fix plan. It's an app, not a service. No calls, no consulting. Nothing changes in your portal unless you approve it. When you want cleanup applied, Fix shows you a dry-run preview of every change first.",
 	"heroFormerly": "Formerly Portal Audit.",
 	"heroButtonNote": "One free audit per portal. No payment details. 51 automated checks, ending in a 30/60/90-day plan.",
 	"heroMeta": [
@@ -22,7 +22,7 @@
 	"whoParagraphs": [
 		"You run HubSpot at a small B2B company, next to your real job. Maybe you're the founder. Maybe you're the one ops or marketing person. There's no admin and no RevOps team.",
 		"The portal grew faster than anyone could keep it clean. You want a straight answer on what needs attention first, without hiring someone to find out.",
-		"Portal Mend is an app. No plan includes services."
+		"TheJonMartin Tools is an app. No plan includes services."
 	],
 	"specTable": [
 		{
@@ -52,21 +52,21 @@
 		"Security and limits: login activity, an audit-log summary, and account limits."
 	],
 	"checksConvergence": "51 automated checks, ending in a plan for the first 30, 60 and 90 days. The checks aren't generic. They're the patterns I've learned to look for over 11 years, run through automation.",
-	"fixerHeading": "The audit scans and reports. Fixer makes changes, and only what you approve.",
+	"fixerHeading": "The audit scans and reports. Fix makes changes, and only what you approve.",
 	"auditLabel": "Part 1: the audit",
 	"auditPoints": [
 		"Scans your settings and counts records.",
 		"Never creates, changes or deletes anything.",
 		"Gives you a scored report and a 90-day plan."
 	],
-	"fixerLabel": "Part 2: Fixer",
+	"fixerLabel": "Part 2: Fix",
 	"fixerPoints": [
 		"Re-reads the portal and shows a dry-run preview of every change.",
 		"You approve it, then it applies, and you can undo.",
-		"Fixer covers a short, published list of fixes."
+		"Fix covers a short, published list of fixes."
 	],
-	"fixerNote": "One HubSpot app: Portal Mend, with the audit and Fixer built in. Not made or endorsed by HubSpot.",
+	"fixerNote": "One HubSpot app: TheJonMartin Tools, with the audit and Fix built in. Not made or endorsed by HubSpot.",
 	"writingHeading": "Writing",
 	"startHeading": "Run the audit first.",
-	"startBody": "One free audit per portal. No payment details, one install. Want it to keep watching? Watch reruns the audit every month, or every week, and emails you the report. Fixer is on that same install when you want approved cleanup applied."
+	"startBody": "One free audit per portal. No payment details, one install. Want it to keep watching? Watch reruns the audit every month, or every week, and emails you the report. Fix is on that same install when you want approved cleanup applied."
 }

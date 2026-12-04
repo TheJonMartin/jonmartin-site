@@ -207,8 +207,8 @@ const personSchema = {
  * Organization for the site (#org). Only facts already on the site: name matches
  * the WebSite name and Base siteName ("Jon Martin"); the TheJonMartin handle is
  * kept as alternateName. The description leads with the consulting/diagnosis
- * work, not HubSpot; Portal Mend and GiftKeep are listed as products in
- * hasOfferCatalog (Portal Mend's full node lives on /; GiftKeep lives on giftkeep.app). logo is the JM monogram icon (public/apple-touch-icon.png,
+ * work, not HubSpot; TheJonMartin Tools and GiftKeep are listed as products in
+ * hasOfferCatalog (TheJonMartin Tools' full node lives on /; GiftKeep lives on giftkeep.app). logo is the JM monogram icon (public/apple-touch-icon.png,
  * 180x180), email is the footer address, sameAs are the profiles linked from
  * /about that carry the TheJonMartin / jonmartin.co handles. No address, phone,
  * ratings or employee counts: none are published.
@@ -238,10 +238,10 @@ const organizationSchema = {
 				itemOffered: {
 					'@type': 'Service',
 					'@id': 'https://thejonmartin.com/#portal-mend',
-					name: 'Portal Mend',
-					// TODO(rename): drop alternateName once the Portal Audit -> Portal Mend transition ends (~3-6 months after Nov 2026).
-					alternateName: 'Portal Audit',
-					url: 'https://portalmend.com/',
+					name: 'TheJonMartin Tools',
+					// TODO(rename): drop alternateName once the Portal Mend -> TheJonMartin Tools transition ends (~3-6 months after Dec 2026).
+					alternateName: ['Portal Mend', 'Portal Audit'],
+					url: 'https://thejonmartin.com/',
 				},
 			},
 			{
@@ -274,23 +274,23 @@ export const siteEntitiesSchema = {
 };
 
 /**
- * Portal Mend as a Service (homepage). Jon, 2026-11-14: no plan prices in the
+ * TheJonMartin Tools as a Service (homepage). Jon, 2026-11-14: no plan prices in the
  * homepage JSON-LD; only the free audit offer, linking to the pricing page
- * (prices live on portalmend.com/pricing and in public/llms.txt).
+ * (prices live on thejonmartin.com/pricing, proxied from the app, and in public/llms.txt).
  * Never describe the app as "read-only".
  */
 export function portalMendSchema(description: string) {
-	const pricing = 'https://portalmend.com/pricing';
+	const pricing = 'https://thejonmartin.com/pricing';
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'Service',
 		'@id': 'https://thejonmartin.com/#portal-mend',
-		name: 'Portal Mend',
-		// TODO(rename): drop alternateName once the Portal Audit -> Portal Mend transition ends.
-		alternateName: 'Portal Audit',
+		name: 'TheJonMartin Tools',
+		// TODO(rename): drop alternateName once the Portal Mend -> TheJonMartin Tools transition ends.
+		alternateName: ['Portal Mend', 'Portal Audit'],
 		serviceType: 'HubSpot portal health audit',
 		description,
-		url: 'https://portalmend.com/',
+		url: 'https://thejonmartin.com/',
 		provider: { '@id': 'https://thejonmartin.com/#org' },
 		brand: { '@id': 'https://thejonmartin.com/#org' },
 		offers: [

@@ -16,18 +16,43 @@ https://www.thejonmartin.com/premium-package   https://thejonmartin.com/        
 /starter-package     /           301
 /premium-package     /           301
 
-# Portal Mend pricing lives on portalmend.com (source of truth).
-/pricing              https://portalmend.com/pricing  301
-/pricing/             https://portalmend.com/pricing  301
+# TheJonMartin Tools public pages (Jon, 4 Dec 2026): served on thejonmartin.com.
+# Status 200 = proxy (rewrite), not a redirect: the browser stays on thejonmartin.com.
+# Origin is the app on Render (same origin as the audit host rule above). The app
+# emits canonical https://thejonmartin.com/<path> for these pages.
+# NOT proxied, on purpose: / (the Astro homepage is the product home), /signup,
+# /oauth, /admin, /api, /healthz (stay on audit.thejonmartin.com), /tools (reviews
+# index), /llms.txt (this site serves its own; a proxy would replace it).
+# These pages have no forms, so form-action 'self' (netlify.toml) blocks nothing.
+# Do not 301 audit.thejonmartin.com or portalmend.com to these paths while this
+# proxy points at the app: that is a later change, for direct browser hits only.
+/pricing              https://portal-audit-backend.onrender.com/pricing  200!
+/pricing/             /pricing  301
+/docs                 https://portal-audit-backend.onrender.com/docs  200!
+/docs/                /docs  301
+/sample-report        https://portal-audit-backend.onrender.com/sample-report  200!
+/sample-report/       /sample-report  301
+/terms                https://portal-audit-backend.onrender.com/terms  200!
+/terms/               /terms  301
+/privacy              https://portal-audit-backend.onrender.com/privacy  200!
+/privacy/             /privacy  301
+/refund               https://portal-audit-backend.onrender.com/refund  200!
+/refund/              /refund  301
+/support              https://portal-audit-backend.onrender.com/support  200!
+/support/             /support  301
+/sample/*             https://portal-audit-backend.onrender.com/sample/:splat  200!
+# Page icon used by the proxied pages (the app's CSP is img-src 'self').
+/assets/icon.png      https://portal-audit-backend.onrender.com/assets/icon.png  200!
 
-# Portal Audit / Portal Fixer renamed to Portal Mend (Nov 2026). No such pages
-# ever existed here; precautionary 301s for old or guessed links.
-/portal-audit         https://portalmend.com  301
-/portal-audit/        https://portalmend.com  301
-/portal-fixer         https://portalmend.com  301
-/portal-fixer/        https://portalmend.com  301
-/fixer                https://portalmend.com  301
-/fixer/               https://portalmend.com  301
+# Portal Audit / Portal Fixer / Portal Mend renamed to TheJonMartin Tools (Dec 2026),
+# whose product home is this site's homepage. No such pages ever existed here;
+# precautionary 301s for old or guessed links.
+/portal-audit         /  301
+/portal-audit/        /  301
+/portal-fixer         /  301
+/portal-fixer/        /  301
+/fixer                /  301
+/fixer/               /  301
 
 # Trailing-slash redirects after build.format 'file' (see docs/site-consolidation.md).
 # /writing/<slug>/ has no splat rule (Netlify splat is end-only); relies on pretty-URL normalization to .html.

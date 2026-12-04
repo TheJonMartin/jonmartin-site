@@ -46,6 +46,12 @@ export default defineConfig({
 
 	integrations: [
 		sitemap({
+			// TheJonMartin Tools' public pages are proxied from the app (public/_redirects,
+			// status 200), so Astro doesn't see them. List them so the sitemap matches
+			// the canonicals the app now emits (https://thejonmartin.com/<path>).
+			customPages: ['/pricing', '/docs', '/sample-report', '/support', '/terms', '/privacy', '/refund'].map(
+				(p) => `https://thejonmartin.com${p}`,
+			),
 			// Must match every noindex page (Base/FourLawsLayout): /thanks-contact, /thanks-consulting, /404, and noindex pSEO engine pages.
 			filter: (page) => {
 				if (/\/(thanks-contact|thanks-consulting|404)(\.html)?$/.test(page)) return false;
