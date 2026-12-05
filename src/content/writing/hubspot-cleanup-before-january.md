@@ -31,7 +31,9 @@ Write down what's actually wrong before you decide what to fix. I look at three 
 - **Data model and pipelines:** stages that don't match how you actually sell, deals sitting in stages nobody uses, properties with no description.
 - **Automation:** workflows that are off, workflows with no one enrolled, and anything that writes to the properties you plan to change.
 
-You can do this by hand with saved views and a spreadsheet. [A scored audit](/writing/hubspot-audit-tools-small-teams) gives you the same list in one place, ranked by what to fix first. Either way, the list is the point. You fix from the list, not from whatever you happen to notice.
+You can do this by hand with saved views and a spreadsheet. [A scored audit](/writing/free-hubspot-audit-tool) gives you the same list in one place, ranked by what to fix first. Either way, the list is the point. You fix from the list, not from whatever you happen to notice.
+
+If you inherited the portal, my [90-day HubSpot audit checklist](/writing/hubspot-audit-checklist-inherited-portal) walks through it phase by phase.
 
 ## On Starter or Pro? Here's what HubSpot gives you
 
