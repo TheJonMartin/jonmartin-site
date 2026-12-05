@@ -82,10 +82,6 @@ Some things are not worth the speed:
 
 These are hard or impossible to undo, and they affect real customers. A tool can suggest them. A named person should approve each one. An audit should leave you with a clear picture and a plan. It should not quietly rearrange your CRM.
 
-## The agency and consultant angle
-
-If you work with client portals, run the audit before the scoping call, not after. A quote is much easier to write when you know what is actually in the portal, and the client sees evidence instead of an opinion.
-
 ## Skip the spreadsheet
 
 I turned this checklist into a HubSpot audit tool, Portal Mend: 51 automated checks, ending in a scored report and a 30/60/90 day plan. It reads your settings and counts records. Nothing changes in your portal unless you approve it.
