@@ -36,7 +36,7 @@ Then look at connected apps and private apps under Settings, then Integrations. 
 
 ## 3. What to check
 
-Work through these areas one at a time and keep a simple sheet: what you found, how bad it is, who it affects.
+Work through these areas one at a time and keep a simple sheet: what you found, how bad it is, who it affects. (For a phase-by-phase version, see my [90-day HubSpot audit checklist for an inherited portal](/writing/hubspot-audit-checklist-inherited-portal).)
 
 ### Data model and properties
 
