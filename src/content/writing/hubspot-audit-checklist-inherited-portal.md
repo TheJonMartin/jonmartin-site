@@ -7,7 +7,7 @@ tags: ['HubSpot', 'RevOps', 'Portal Mend']
 category: 'HubSpot'
 ---
 
-You inherited a HubSpot portal. Maybe the admin left, maybe you joined an agency client mid-project, maybe the portal simply grew for years while nobody owned it.
+You inherited a HubSpot portal. Maybe the admin left, maybe you're the person who "knows HubSpot best" on a small team, maybe the portal simply grew for years while nobody owned it.
 
 The first week is the same every time. You open the portal, nothing looks obviously broken, and you have no idea what is safe to touch.
 
